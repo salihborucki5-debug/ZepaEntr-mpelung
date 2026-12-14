@@ -21,7 +21,7 @@
       --white: #FFFFFF;
       --text-muted: #B4B8C0;
       --border: rgba(255, 255, 255, 0.09);
-      --max: 1200px;
+      --max: 1180px;
       --radius: 16px;
     }
 
@@ -63,7 +63,7 @@
       margin: 0 auto;
     }
 
-    /* 1. Top-Leiste (wie Referenz) */
+    /* Top-Leiste */
     .top-bar {
       background: var(--bg-darker);
       border-bottom: 1px solid var(--border);
@@ -106,7 +106,7 @@
       color: var(--gold);
     }
 
-    /* 2. Sticky Header */
+    /* Sticky Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -123,7 +123,7 @@
     }
 
     .nav-inner {
-      height: 78px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -137,7 +137,7 @@
     }
 
     .logo-wrap img {
-      height: 46px;
+      height: 44px;
       width: auto;
       display: block;
       border-radius: 6px;
@@ -241,10 +241,10 @@
       background: rgba(212, 175, 55, 0.08);
     }
 
-    /* 3. Großes Main-Bild (Parallax Hero, der beim Runterscrollen mitgeht) */
+    /* Großes Main-Bild mit Parallax-Scroll-Effekt */
     .hero-parallax {
       position: relative;
-      min-height: 86vh;
+      min-height: 84vh;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -279,8 +279,8 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 720px;
-      padding: 85px 0;
+      max-width: 700px;
+      padding: 80px 0;
     }
 
     .hero-pill {
@@ -310,10 +310,10 @@
     }
 
     .hero-subtitle {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: #DCE0E7;
       margin: 0 0 34px;
-      max-width: 580px;
+      max-width: 560px;
     }
 
     .hero-cta-group {
@@ -343,7 +343,6 @@
       color: var(--white);
     }
 
-    /* Dezenter Upload-Button unten rechts am Hero-Bild */
     .hero-upload-trigger {
       position: absolute;
       right: 24px;
@@ -369,11 +368,11 @@
       color: #1C1D1F;
     }
 
-    /* Scroll-Reveal Animation */
+    /* Scroll-Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     .reveal.visible {
@@ -381,9 +380,9 @@
       transform: translateY(0);
     }
 
-    /* Sektionen Basis */
+    /* Sektionen */
     .section {
-      padding: 96px 0;
+      padding: 88px 0;
     }
 
     .section-alt {
@@ -394,14 +393,14 @@
 
     .section-header {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 54px;
+      max-width: 680px;
+      margin: 0 auto 48px;
     }
 
     .kicker {
       display: inline-block;
       color: var(--gold);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -409,27 +408,27 @@
     }
 
     .section-header h2 {
-      font-size: clamp(1.95rem, 3.8vw, 2.9rem);
-      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      margin: 0 0 12px;
     }
 
     .section-header p {
       color: var(--text-muted);
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
-    /* 4. Google Bewertungen Karussell (wie Referenz) */
+    /* Bewertungen Karussell */
     .rating-summary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       background: var(--bg-card);
       border: 1px solid var(--gold-border);
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
-      margin-top: 18px;
-      font-size: 0.9rem;
+      margin-top: 16px;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
@@ -442,12 +441,12 @@
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .circle-arrow {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -455,7 +454,7 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 1rem;
+      font-size: 0.95rem;
       transition: all 0.2s;
     }
 
@@ -472,7 +471,6 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
-      padding-bottom: 8px;
     }
 
     .reviews-track::-webkit-scrollbar {
@@ -484,7 +482,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -497,8 +495,8 @@
 
     .review-text {
       color: #E2E5EC;
-      font-size: 0.93rem;
-      margin: 14px 0 22px;
+      font-size: 0.92rem;
+      margin: 12px 0 20px;
     }
 
     .reviewer {
@@ -510,15 +508,15 @@
     }
 
     .avatar {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: var(--gold-soft);
       border: 1px solid var(--gold-border);
       color: var(--gold);
       font-family: 'Manrope', sans-serif;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: grid;
       place-items: center;
     }
@@ -526,20 +524,20 @@
     .reviewer small {
       display: block;
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
-    /* 5. Über ZEPA & Haltung (Split-Sektion) */
+    /* Über ZEPA (Split-Sektion) */
     .split-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 54px;
+      gap: 48px;
       align-items: center;
     }
 
     .photo-card {
       position: relative;
-      height: 440px;
+      height: 400px;
       border-radius: 20px;
       background: var(--bg-card);
       border: 1px dashed var(--gold-border);
@@ -578,123 +576,69 @@
     }
 
     .placeholder-badge {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: var(--gold-soft);
       color: var(--gold);
       display: grid;
       place-items: center;
       margin: 0 auto 12px;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 800;
     }
 
-    .empathy-banner {
-      background: linear-gradient(135deg, #252629 0%, #1C1D1F 100%);
-      border: 1px solid var(--gold-border);
-      border-radius: 22px;
-      padding: 48px 40px;
-      text-align: center;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .empathy-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
-      display: grid;
-      place-items: center;
-      margin: 0 auto 20px;
-    }
-
-    /* 6. Leistungen 6er-Grid */
+    /* Leistungen 6er-Grid */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 20px;
     }
 
     .service-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 30px;
+      padding: 28px;
       transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
     .service-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--gold-border);
       background: var(--bg-card-hover);
     }
 
     .service-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       background: var(--gold-soft);
       color: var(--gold);
       display: grid;
       place-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-weight: 800;
       font-family: 'Manrope', sans-serif;
+      font-size: 0.9rem;
     }
 
     .service-card h3 {
-      font-size: 1.2rem;
-      margin: 0 0 10px;
+      font-size: 1.15rem;
+      margin: 0 0 8px;
     }
 
     .service-card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin: 0;
     }
 
-    /* 7. Warum ZEPA Checkliste */
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .trust-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-weight: 600;
-    }
-
-    .trust-check {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: #1C1D1F;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      flex-shrink: 0;
-      font-size: 0.85rem;
-    }
-
-    /* 8. Vorher-Nachher-Vergleichs-Slider (3 nebeneinander wie Referenz!) */
+    /* Vorher-Nachher-Vergleichs-Slider */
     .ba-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .ba-card {
@@ -708,7 +652,7 @@
 
     .ba-viewport {
       position: relative;
-      height: 310px;
+      height: 300px;
       overflow: hidden;
       user-select: none;
       background: #141517;
@@ -725,7 +669,6 @@
       padding: 16px;
     }
 
-    /* Standard-Illustrationen für Vorher / Nachher (jederzeit durch echte Fotos ersetzbar) */
     .ba-img-after {
       background-image:
         radial-gradient(circle at 70% 25%, rgba(212, 175, 55, 0.25), transparent 60%),
@@ -781,13 +724,13 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--gold);
       color: #1C1D1F;
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: grid;
       place-items: center;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
@@ -817,7 +760,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
     }
 
@@ -865,82 +808,13 @@
       cursor: pointer;
     }
 
-    /* 9. FAQ Akkordeon (wie Referenz) */
-    .faq-list {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: border-color 0.25s;
-    }
-
-    .faq-item.open {
-      border-color: var(--gold-border);
-    }
-
-    .faq-question {
-      width: 100%;
-      background: none;
-      border: none;
-      color: var(--white);
-      padding: 20px 24px;
-      text-align: left;
-      font-family: 'Manrope', sans-serif;
-      font-weight: 700;
-      font-size: 1.02rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      cursor: pointer;
-    }
-
-    .faq-plus {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--gold-soft);
-      color: var(--gold);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    .faq-item.open .faq-plus {
-      transform: rotate(45deg);
-      background: var(--gold);
-      color: #1C1D1F;
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease;
-    }
-
-    .faq-answer-inner {
-      padding: 0 24px 22px;
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    /* 10. Kontaktformular & Regionen */
+    /* Kontaktformular */
     .contact-card {
       background: var(--bg-card);
       border: 1px solid var(--gold-border);
       border-radius: 22px;
-      padding: 44px;
-      max-width: 880px;
+      padding: 40px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -983,7 +857,7 @@
     }
 
     .form-group textarea {
-      min-height: 115px;
+      min-height: 110px;
       resize: vertical;
     }
 
@@ -1004,28 +878,11 @@
       accent-color: var(--gold);
     }
 
-    .regions-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .region-tag {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
     /* Footer */
     footer {
       background: var(--bg-darker);
       border-top: 1px solid var(--border);
-      padding: 40px 0 90px;
+      padding: 36px 0 85px;
       color: var(--text-muted);
       font-size: 0.85rem;
     }
@@ -1047,7 +904,7 @@
       color: var(--gold);
     }
 
-    /* Fixierte Mobile Action-Bar unten (wie Referenz) */
+    /* Fixierte Mobile-Leiste unten */
     .mobile-sticky-bar {
       display: none;
       position: fixed;
@@ -1083,7 +940,6 @@
       .reviews-track {
         grid-auto-columns: calc(85% - 10px);
       }
-      .trust-grid,
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -1100,7 +956,7 @@
         display: none;
       }
       .hero-parallax {
-        min-height: 78vh;
+        min-height: 76vh;
       }
     }
   </style>
@@ -1137,10 +993,9 @@
 
       <nav class="nav-links">
         <a href="#start">Startseite</a>
-        <a href="#leistungen">Unsere Leistungen</a>
-        <a href="#ergebnisse">Vorher / Nachher</a>
         <a href="#ueber-uns">Über ZEPA</a>
-        <a href="#faq">Häufige Fragen</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#ergebnisse">Vorher / Nachher</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
 
@@ -1165,7 +1020,7 @@
             <span>Zupackend. Sauber. Besenrein.</span>
           </h1>
           <p class="hero-subtitle">
-            Ihr erfahrener Partner für Haushaltsauflösungen, Keller- und Wohnungsräumungen sowie besenreine Übergaben – schnell, diskret und zum transparenten Festpreis.
+            Ihr erfahrener Partner für Haushaltsauflösungen, Keller- und Wohnungsräumungen sowie besenreine Übergaben – schnell, diskret und zum klaren Festpreis.
           </p>
           <div class="hero-cta-group">
             <a href="tel:+491700000000" class="btn btn-gold">Jetzt Anrufen</a>
@@ -1173,13 +1028,12 @@
           </div>
           <div class="hero-trust-row">
             <div><span style="color:var(--gold)">★</span> <strong>Kostenlose Besichtigung</strong> vor Ort</div>
-            <div><span style="color:var(--gold)">★</span> <strong>100 % Festpreisgarantie</strong> ohne Nachkosten</div>
-            <div><span style="color:var(--gold)">★</span> <strong>Fachgerechte Entsorgung</strong></div>
+            <div><span style="color:var(--gold)">★</span> <strong>Verbindlicher Festpreis</strong></div>
+            <div><span style="color:var(--gold)">★</span> <strong>Besenreine Übergabe</strong></div>
           </div>
         </div>
       </div>
 
-      <!-- Direktes Austauschen des Hero-Hintergrundbildes -->
       <label class="hero-upload-trigger" title="Eigenes großes Titelbild einsetzen">
         <input type="file" accept="image/*" id="heroBgInput" style="display:none;">
         <span>+ Hauptbild austauschen</span>
@@ -1192,7 +1046,7 @@
         <div class="section-header">
           <span class="kicker">Kundenstimmen</span>
           <h2>Menschen vertrauen ZEPA – weil wir Wort halten</h2>
-          <p>Echte Erfahrungen von Privatkunden, Angehörigen, Vermietern und Hausverwaltungen.</p>
+          <p>Echte Erfahrungen von Privatkunden, Angehörigen und Vermietern.</p>
           <div class="rating-summary">
             <span>5,0</span>
             <span class="stars">★★★★★</span>
@@ -1209,7 +1063,7 @@
           <article class="review-card">
             <div>
               <div class="stars">★★★★★</div>
-              <p class="review-text">„Vom ersten Anruf bis zur besenreinen Übergabe lief alles absolut reibungslos. Das Team von ZEPA hat die komplette Wohnung inklusive Keller in Rekordzeit geräumt und alles sauber hinterlassen.“</p>
+              <p class="review-text">„Vom ersten Anruf bis zur besenreinen Übergabe lief alles reibungslos. Das Team von ZEPA hat die komplette Wohnung inklusive Keller schnell geräumt und sauber hinterlassen.“</p>
             </div>
             <div class="reviewer">
               <div class="avatar">MK</div>
@@ -1223,7 +1077,7 @@
           <article class="review-card">
             <div>
               <div class="stars">★★★★★</div>
-              <p class="review-text">„Sehr zuverlässige, zupackende Truppe! Keine versteckten Kosten, pünktlich auf die Minute und unglaublich ordentlich gearbeitet. Der Vermieter hat die Wohnung ohne Beanstandung abgenommen.“</p>
+              <p class="review-text">„Sehr zuverlässige, zupackende Truppe! Keine versteckten Kosten, pünktlich und ordentlich gearbeitet. Der Vermieter hat die Wohnung ohne Beanstandung abgenommen.“</p>
             </div>
             <div class="reviewer">
               <div class="avatar">SL</div>
@@ -1251,7 +1105,7 @@
           <article class="review-card">
             <div>
               <div class="stars">★★★★★</div>
-              <p class="review-text">„Diskret, freundlich und extrem fleißig. Selbst sperrige Einbauschränke und alte Bodenbeläge wurden sauber demontiert und abtransportiert. Klare Weiterempfehlung!“</p>
+              <p class="review-text">„Diskret, freundlich und fleißig. Selbst sperrige Einbauschränke und alte Bodenbeläge wurden sauber demontiert und abtransportiert. Klare Weiterempfehlung!“</p>
             </div>
             <div class="reviewer">
               <div class="avatar">AR</div>
@@ -1265,7 +1119,7 @@
       </div>
     </section>
 
-    <!-- Über uns Split-Sektion -->
+    <!-- Über ZEPA -->
     <section class="section section-alt reveal" id="ueber-uns">
       <div class="container split-grid">
         <label class="photo-card" id="teamPhotoSlot">
@@ -1280,13 +1134,13 @@
         <div>
           <span class="kicker">Das ist ZEPA</span>
           <h2 style="font-size: clamp(1.9rem, 3.5vw, 2.7rem); margin: 0 0 18px;">
-            Wir packen an, wo andere aufgeben – sauber &amp; verlässlich
+            Wir packen an – sauber &amp; verlässlich
           </h2>
           <p style="color:var(--text-muted);">
-            Eine anstehende Entrümpelung oder Haushaltsauflösung kostet oft viel Zeit, Kraft und Nerven. Genau hier nehmen wir Ihnen die komplette Arbeit ab – mit klaren Absprachen, eigenem Fuhrpark und echter Handschlagqualität.
+            Eine anstehende Entrümpelung oder Haushaltsauflösung kostet oft viel Zeit und Kraft. Wir nehmen Ihnen die komplette Arbeit ab – mit klaren Absprachen, eigenem Fuhrpark und echter Handschlagqualität.
           </p>
           <p style="color:var(--text-muted);">
-            Als erfahrener Profi für saubere Lösungen sorgen wir dafür, dass jeder Raum nach unserem Einsatz wieder hell, frei und besenrein übergeben werden kann.
+            Als erfahrener Profi für saubere Lösungen sorgen wir dafür, dass jeder Raum nach unserem Einsatz wieder frei und besenrein übergeben werden kann.
           </p>
           <div style="margin-top: 26px;">
             <a href="#kontakt" class="btn btn-gold">Kostenlose Besichtigung vereinbaren</a>
@@ -1295,35 +1149,12 @@
       </div>
     </section>
 
-    <!-- Zentrierte Haltungs-Box (wie Referenz) -->
-    <section class="section reveal">
-      <div class="container">
-        <div class="empathy-banner">
-          <div class="empathy-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </div>
-          <h2 style="font-size: clamp(1.65rem, 3vw, 2.3rem); margin: 0 0 14px;">
-            Wenn der Platz fehlt – und eine schnelle Lösung gebraucht wird
-          </h2>
-          <p style="color:var(--text-muted); max-width: 680px; margin: 0 auto 14px;">
-            Egal ob Nachlass, Umzug, Mietwechsel oder stark zugestellte Räume: Wir arbeiten diskret, strukturiert und ohne Umwege. Was erhalten bleiben soll, wird sorgfältig aussortiert – der Rest fachgerecht abtransportiert.
-          </p>
-          <p style="color:var(--gold); font-weight: 700; margin: 0;">
-            Ein Anruf genügt – wir kümmern uns um den Rest.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leistungen 6er-Grid -->
-    <section class="section section-alt reveal" id="leistungen">
+    <!-- Leistungen -->
+    <section class="section reveal" id="leistungen">
       <div class="container">
         <div class="section-header">
           <span class="kicker">Unsere Leistungen</span>
-          <h2>Alles aus einer Hand – für Ordnung, Platz &amp; Sicherheit</h2>
+          <h2>Alles aus einer Hand</h2>
           <p>Von der einzelnen Kellerparzelle bis zur kompletten Immobilie inklusive Rückbau und Endreinigung.</p>
         </div>
 
@@ -1364,40 +1195,16 @@
             <p>Respektvoller Umgang mit Erinnerungsstücken sowie faire Anrechnung verwertbarer Möbel und Gegenstände.</p>
           </article>
         </div>
-
-        <div style="text-align: center; margin-top: 38px;">
-          <a href="#kontakt" class="btn btn-gold">Jetzt unverbindliches Angebot anfordern</a>
-        </div>
       </div>
     </section>
 
-    <!-- Warum ZEPA Checkliste (wie Referenz) -->
-    <section class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="kicker">Ihre Vorteile</span>
-          <h2>Warum Sie bei ZEPA in besten Händen sind</h2>
-          <p>Klare Abläufe, verlässliche Termine und ein Ergebnis, das sofort überzeugt.</p>
-        </div>
-
-        <div class="trust-grid">
-          <div class="trust-item"><span class="trust-check">✓</span><span>Kostenlose Besichtigung &amp; verbindlicher Festpreis</span></div>
-          <div class="trust-item"><span class="trust-check">✓</span><span>Besenreine Übergabe garantiert</span></div>
-          <div class="trust-item"><span class="trust-check">✓</span><span>100 % diskrete &amp; zuverlässige Abwicklung</span></div>
-          <div class="trust-item"><span class="trust-check">✓</span><span>Eigene Transporter, Container &amp; Profi-Ausrüstung</span></div>
-          <div class="trust-item"><span class="trust-check">✓</span><span>Umweltgerechte Trennung &amp; Entsorgung</span></div>
-          <div class="trust-item"><span class="trust-check">✓</span><span>Kurzfristige Einsatztermine möglich</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 Interaktive Vorher-Nachher-Vergleiche nebeneinander (exakt wie Referenz) -->
+    <!-- 3 Interaktive Vorher-Nachher-Vergleiche -->
     <section class="section section-alt reveal" id="ergebnisse">
       <div class="container">
         <div class="section-header">
           <span class="kicker">Vorher / Nachher</span>
-          <h2>Ergebnisse, die man sieht – Qualität, auf die man baut</h2>
-          <p>Ziehen Sie den Regler nach links oder rechts. Sie können hier auch direkt Ihre eigenen Vorher- und Nachher-Fotos hineinladen.</p>
+          <h2>Ergebnisse, die man sieht</h2>
+          <p>Ziehen Sie den Regler nach links oder rechts, um den direkten Vergleich zu sehen.</p>
         </div>
 
         <div class="ba-grid">
@@ -1476,86 +1283,13 @@
       </div>
     </section>
 
-    <!-- FAQ Akkordeon (wie Referenz) -->
-    <section class="section reveal" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <span class="kicker">Häufige Fragen</span>
-          <h2>Klare Antworten auf Ihre wichtigsten Fragen</h2>
-          <p>Transparent von Anfang an – damit Sie genau wissen, wie eine Räumung mit ZEPA abläuft.</p>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>Was kostet eine Entrümpelung und wie entsteht der Preis?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Jedes Objekt ist unterschiedlich. Deshalb kommen wir kostenlos zur Besichtigung vorbei, schätzen Volumen, Etage und Aufwand ein und nennen Ihnen direkt einen transparenten Festpreis inklusive Anfahrt, Arbeitszeit und Entsorgung.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>Wie kurzfristig ist ein Termin bei ZEPA möglich?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Dank unseres eigenen Fuhrparks und eingespielten Teams sind Besichtigungen oft innerhalb von 24 bis 48 Stunden möglich – und dringende Räumungen setzen wir ebenfalls kurzfristig um.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>Was bedeutet „besenreine Übergabe“ genau?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Nach dem vollständigen Abtransport aller Möbel, Gegenstände und Abfälle werden sämtliche Böden, Treppenhäuser und Zugangswege gründlich gefegt, sodass das Objekt direkt an den Vermieter oder Käufer übergeben werden kann.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>Können gut erhaltene Möbel oder Gegenstände angerechnet werden?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Ja. Verwertbare Möbel, Elektrogeräte oder Antiquitäten rechnen wir fair und transparent direkt auf den Gesamtpreis der Entrümpelung an.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>Arbeitet ZEPA diskret und müssen wir während der Räumung vor Ort sein?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Absolut diskret und zuverlässig. Nach der Schlüsselübergabe übernehmen wir auf Wunsch die komplette Räumung selbstständig – Sie kommen erst zur fertigen, besenreinen Abnahme wieder vorbei.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kontaktformular & Einsatzgebiete -->
-    <section class="section section-alt reveal" id="kontakt">
+    <!-- Kontaktformular -->
+    <section class="section reveal" id="kontakt">
       <div class="container">
         <div class="section-header">
           <span class="kicker">Kontakt aufnehmen</span>
-          <h2>Bereit für freie Räume?</h2>
-          <p>Ihre Anfrage ist kostenlos und unverbindlich. Wir melden uns in der Regel innerhalb von 24 Stunden bei Ihnen.</p>
+          <h2>Kostenlose Besichtigung anfragen</h2>
+          <p>Ihre Anfrage ist unverbindlich. Wir melden uns in der Regel innerhalb von 24 Stunden bei Ihnen.</p>
         </div>
 
         <div class="contact-card">
@@ -1578,14 +1312,13 @@
             </div>
             <div class="form-group full">
               <label for="fOrt">Ort / PLZ des Objekts</label>
-              <input id="fOrt" name="ort" placeholder="z. B. 48369 Saerbeck / Münsterland">
+              <input id="fOrt" name="ort" placeholder="z. B. PLZ & Ort">
             </div>
             <div class="form-group full">
               <label for="fNachricht">Nachricht (Was soll geräumt werden?)</label>
               <textarea id="fNachricht" name="nachricht" placeholder="Wohnung, Haus, Keller, Etage oder Wunschtermin …"></textarea>
             </div>
 
-            <!-- Spamschutz-Honigtopf (wie Referenz) -->
             <div class="hp-field" aria-hidden="true">
               <label for="hpLeaveEmpty">Bitte leer lassen</label>
               <input id="hpLeaveEmpty" name="website_url" tabindex="-1" autocomplete="off">
@@ -1603,20 +1336,6 @@
               <div id="formFeedback" style="color:var(--gold); font-size:0.88rem; margin-top:8px;"></div>
             </div>
           </form>
-        </div>
-
-        <div style="text-align:center; margin-top:54px;">
-          <span class="kicker">ZEPA in Ihrer Region</span>
-          <div class="regions-tags">
-            <span class="region-tag">Entrümpelung Saerbeck</span>
-            <span class="region-tag">Entrümpelung Münster</span>
-            <span class="region-tag">Entrümpelung Greven</span>
-            <span class="region-tag">Entrümpelung Emsdetten</span>
-            <span class="region-tag">Entrümpelung Rheine</span>
-            <span class="region-tag">Entrümpelung Ibbenbüren</span>
-            <span class="region-tag">Entrümpelung Osnabrück</span>
-            <span class="region-tag">Haushaltsauflösung NRW</span>
-          </div>
         </div>
       </div>
     </section>
@@ -1638,7 +1357,7 @@
     </div>
   </footer>
 
-  <!-- Fixierte Mobile-Leiste unten (wie Referenz) -->
+  <!-- Fixierte Mobile-Leiste unten -->
   <div class="mobile-sticky-bar">
     <a href="tel:+491700000000" style="background:var(--bg-card); color:var(--white); border:1px solid var(--border);">Anrufen</a>
     <a href="#kontakt" style="background:var(--gold); color:#1C1D1F;">Anfrage senden</a>
@@ -1657,7 +1376,6 @@
       siteHeader.classList.toggle('scrolled', y > 20);
     }, { passive: true });
 
-    // Eigenes Hauptbild für den Parallax-Hero hochladen
     document.getElementById('heroBgInput').addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
       if (!file || !file.type.startsWith('image/')) return;
@@ -1734,30 +1452,11 @@
       });
     });
 
-    // 6. FAQ Akkordeon (+ / ×)
-    document.querySelectorAll('.faq-question').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.parentElement;
-        const answer = item.querySelector('.faq-answer');
-        const isOpen = item.classList.contains('open');
-
-        document.querySelectorAll('.faq-item').forEach(other => {
-          other.classList.remove('open');
-          other.querySelector('.faq-answer').style.maxHeight = null;
-        });
-
-        if (!isOpen) {
-          item.classList.add('open');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-        }
-      });
-    });
-
-    // 7. Kontaktformular mit Spamschutz
+    // 6. Kontaktformular mit Spamschutz
     document.getElementById('zepaContactForm').addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(e.target);
-      if (f.get('website_url')) return; // Bot-Schutz
+      if (f.get('website_url')) return;
 
       const to = 'INFO@ZEPA-ENTRUEMPELUNG.DE'; // HIER DIE E-MAIL DEINES KOLLEGEN EINTRAGEN
       const subject = encodeURIComponent(`ZEPA Anfrage – ${f.get('vorname')} ${f.get('nachname')} (${f.get('ort') || 'Ort offen'})`);

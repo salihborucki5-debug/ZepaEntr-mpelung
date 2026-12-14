@@ -255,11 +255,11 @@
     .hero-bg-layer {
       position: absolute;
       inset: -12% 0;
-      background-image: url('Gemini_Generated_Image_sq6veksq6veksq6v.jpeg');
+      background-image:
+        radial-gradient(circle at 75% 35%, rgba(212, 175, 55, 0.22), transparent 55%),
+        linear-gradient(135deg, #2A2C30 0%, #161719 100%);
       background-size: cover;
-      background-position: 68% center;
-      background-repeat: no-repeat;
-      transform: scale(1.06);
+      background-position: center;
       will-change: transform;
       z-index: 0;
     }
@@ -269,9 +269,9 @@
       inset: 0;
       background: linear-gradient(
         90deg,
-        rgba(20, 21, 23, 0.93) 0%,
-        rgba(28, 29, 31, 0.78) 46%,
-        rgba(28, 29, 31, 0.22) 100%
+        rgba(20, 21, 23, 0.94) 0%,
+        rgba(28, 29, 31, 0.82) 52%,
+        rgba(28, 29, 31, 0.45) 100%
       );
       z-index: 1;
     }
@@ -279,7 +279,7 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 680px;
+      max-width: 720px;
       padding: 80px 0;
     }
 
@@ -313,7 +313,7 @@
       font-size: 1.12rem;
       color: #DCE0E7;
       margin: 0 0 34px;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .hero-cta-group {
@@ -341,6 +341,31 @@
 
     .hero-trust-row strong {
       color: var(--white);
+    }
+
+    .hero-upload-trigger {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      z-index: 4;
+      background: rgba(20, 21, 23, 0.85);
+      border: 1px solid var(--gold-border);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .hero-upload-trigger:hover {
+      background: var(--gold);
+      color: #1C1D1F;
     }
 
     /* Scroll-Reveal */
@@ -533,7 +558,7 @@
       height: 400px;
       border-radius: 20px;
       background: var(--bg-card);
-      border: 1px dashed var(--gold-border);
+      border: 1px solid var(--gold-border);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -541,7 +566,7 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      cursor: pointer;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
     }
 
     .photo-card img {
@@ -550,35 +575,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .photo-card input {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      z-index: 3;
-    }
-
-    .photo-card.has-img .placeholder-ui {
-      opacity: 0;
-    }
-
-    .placeholder-ui {
-      pointer-events: none;
-    }
-
-    .placeholder-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--gold-soft);
-      color: var(--gold);
-      display: grid;
-      place-items: center;
-      margin: 0 auto 12px;
-      font-size: 1.4rem;
-      font-weight: 800;
+      object-position: center;
+      display: block;
     }
 
     /* Leistungen 6er-Grid mit Hexagon-Icons */
@@ -975,17 +973,6 @@
       .contact-card {
         padding: 26px;
       }
-      .hero-bg-layer {
-        background-position: 60% center;
-      }
-      .hero-overlay {
-        background: linear-gradient(
-          180deg,
-          rgba(20, 21, 23, 0.88) 0%,
-          rgba(28, 29, 31, 0.78) 60%,
-          rgba(20, 21, 23, 0.92) 100%
-        );
-      }
     }
 
     @media (max-width: 640px) {
@@ -997,6 +984,9 @@
       }
       .hero-parallax {
         min-height: 76vh;
+      }
+      .photo-card {
+        height: 300px;
       }
     }
   </style>
@@ -1050,7 +1040,7 @@
   <main>
     <!-- Großes Main-Bild mit Parallax-Scroll-Effekt -->
     <section class="hero-parallax" id="start">
-      <div class="hero-bg-layer" id="heroBgLayer" role="img" aria-label="Zepa Transporter mit Container bei der Entrümpelung"></div>
+      <div class="hero-bg-layer" id="heroBgLayer"></div>
       <div class="hero-overlay"></div>
 
       <div class="container">
@@ -1074,6 +1064,11 @@
           </div>
         </div>
       </div>
+
+      <label class="hero-upload-trigger" title="Eigenes großes Titelbild einsetzen">
+        <input type="file" accept="image/*" id="heroBgInput" style="display:none;">
+        <span>+ Hauptbild austauschen</span>
+      </label>
     </section>
 
     <!-- Echte Google-Rezensionen Karussell -->
@@ -1266,14 +1261,9 @@
     <!-- Über ZEPA -->
     <section class="section section-alt reveal" id="ueber-uns">
       <div class="container split-grid">
-        <label class="photo-card" id="teamPhotoSlot">
-          <input type="file" accept="image/*" aria-label="Teamfoto oder Zepa-Transporter hochladen">
-          <div class="placeholder-ui">
-            <div class="placeholder-badge">+</div>
-            <strong style="display:block; margin-bottom:6px;">Team- / Transporter-Foto einfügen</strong>
-            <span style="color:var(--text-muted); font-size:0.86rem;">Klicken, um euer Einsatzfoto oder euer Zepa-Logo zu zeigen</span>
-          </div>
-        </label>
+        <div class="photo-card" id="teamPhotoSlot">
+          <img src="Gemini_Generated_Image_sq6veksq6veksq6v.jpeg" alt="Zepa Transporter mit Container bei der Entrümpelung">
+        </div>
 
         <div>
           <span class="kicker">Das ist Zepa</span>
@@ -1564,6 +1554,16 @@
       siteHeader.classList.toggle('scrolled', y > 20);
     }, { passive: true });
 
+    document.getElementById('heroBgInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        heroBgLayer.style.backgroundImage = `url('${reader.result}')`;
+      };
+      reader.readAsDataURL(file);
+    });
+
     // 2. Scroll-Reveal beim Runterscrollen
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -1584,25 +1584,7 @@
       reviewsTrack.scrollBy({ left: 380, behavior: 'smooth' });
     });
 
-    // 4. Team-Foto Upload
-    const teamSlot = document.getElementById('teamPhotoSlot');
-    teamSlot.querySelector('input').addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !file.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        let img = teamSlot.querySelector('img');
-        if (!img) {
-          img = document.createElement('img');
-          teamSlot.appendChild(img);
-        }
-        img.src = reader.result;
-        teamSlot.classList.add('has-img');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // 5. Alle 3 Vorher-Nachher-Slider + Foto-Uploads
+    // 4. Alle 3 Vorher-Nachher-Slider + Foto-Uploads
     document.querySelectorAll('.ba-viewport').forEach(viewport => {
       const input = viewport.querySelector('.ba-input');
       const beforeLayer = viewport.querySelector('.ba-img-before');
@@ -1630,7 +1612,7 @@
       });
     });
 
-    // 6. Kontaktformular mit Spamschutz
+    // 5. Kontaktformular mit Spamschutz
     document.getElementById('zepaContactForm').addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(e.target);

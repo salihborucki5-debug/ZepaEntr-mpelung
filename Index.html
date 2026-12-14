@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141517">
+  <meta name="description" content="ZEPA Entrümpelung & Haushaltsauflösung – Schnell, diskret, besenrein. Alles aus einer Hand.">
+  <title>ZEPA — Entrümpelung & Haushaltsauflösung</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+
+    :root {
+      --bg: #141517;
+      --bg-elevated: #1C1D1F;
+      --bg-card: #222427;
+      --gold: #D4AF37;
+      --gold-light: #F3D97E;
+      --gold-glow: rgba(212, 175, 55, 0.22);
+      --white: #FFFFFF;
+      --text-muted: #A1A5AE;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --max: 1220px;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Subtiles Architektur-Raster im Hintergrund */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Schwebende Navigation */
+    .navbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(var(--max), calc(100% - 32px));
+      z-index: 100;
+      background: rgba(20, 21, 23, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold), #9E7E1E);
+      display: grid;
+      place-items: center;
+      color: #141517;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #D2D5DC;
+    }
+
+    .nav-menu a:hover {
+      color: var(--gold);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), #C49B27);
+      color: #141517;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px var(--gold-glow);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.38);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 150px 0 95px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -120px;
+      right: 10%;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      font-weight: 900;
+      line-height: 0.96;
+      margin: 0 0 24px;
+    }
+
+    .hero h1 .gold {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 0 34px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .metric span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Hero Visuelle Karte & Upload */
+    .hero-showcase {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-showcase-tag {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      z-index: 3;
+      background: rgba(20, 21, 23, 0.88);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .upload-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #18191B;
+      border: 1px dashed rgba(212, 175, 55, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--gold);
+      background: #1F2124;
+    }
+
+    .upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .upload-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .upload-box.has-img .upload-placeholder {
+      opacity: 0;
+    }
+
+    .upload-placeholder {
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .upload-placeholder strong {
+      display: block;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .upload-placeholder small {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .hero-upload {
+      height: 430px;
+    }
+
+    .showcase-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding: 8px 6px 2px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .showcase-footer strong {
+      color: var(--white);
+    }
+
+    /* Laufband / Marquee */
+    .ticker {
+      background: var(--gold);
+      color: #141517;
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 36px;
+      animation: marquee 26s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Sektions-Header */
+    .section {
+      padding: 100px 0;
+    }
+
+    .sec-kicker {
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.04;
+      margin: 0 0 16px;
+    }
+
+    .sec-sub {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 0 46px;
+    }
+
+    /* Interaktiver Vorher/Nachher Slider */
+    .ba-section {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ba-wrapper {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .ba-stage {
+      position: relative;
+      height: 440px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      user-select: none;
+      background: #141517;
+    }
+
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+
+    /* Standardmäßige illustrierte Vorher/Nachher-Ansicht (ersetzbar durch eigene Fotos) */
+    .ba-after {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(212, 175, 55, 0.28), transparent 55%),
+        linear-gradient(135deg, #2B2E33 0%, #1C1D1F 100%);
+    }
+
+    .ba-before {
+      background:
+        repeating-linear-gradient(45deg, #18181A, #18181A 14px, #121214 14px, #121214 28px);
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .ba-label {
+      position: absolute;
+      top: 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      z-index: 3;
+    }
+
+    .ba-label.left {
+      left: 20px;
+      background: rgba(20, 21, 23, 0.85);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .ba-label.right {
+      right: 20px;
+      background: var(--gold);
+      color: #141517;
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: var(--gold);
+      box-shadow: 0 0 18px var(--gold);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #141517;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6);
+    }
+
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+      margin: 0;
+    }
+
+    .ba-visual-card {
+      background: rgba(20, 21, 23, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      max-width: 340px;
+      backdrop-filter: blur(8px);
+    }
+
+    .ba-visual-card h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .ba-visual-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .ba-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ba-upload-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .mini-upload {
+      height: 92px;
+      padding: 12px;
+    }
+
+    /* Bento-Grid Leistungen */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+    }
+
+    .bento-card.span-7 { grid-column: span 7; }
+    .bento-card.span-5 { grid-column: span 5; }
+    .bento-card.span-4 { grid-column: span 4; }
+    .bento-card.featured {
+      background: linear-gradient(145deg, #25241D 0%, #1C1D1F 70%);
+      border-color: var(--border-gold);
+    }
+
+    .bento-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .bento-card h3 {
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+    }
+
+    .bento-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 0 0 22px;
+    }
+
+    .bento-link {
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Interaktiver Richtpreis- & Volumenrechner */
+    .calc-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .calc-group {
+      margin-bottom: 24px;
+    }
+
+    .calc-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #D2D5DC;
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active,
+    .pill-btn:hover {
+      border-color: var(--gold);
+      color: var(--white);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .calc-result {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .calc-result small {
+      display: block;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+    }
+
+    .calc-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--gold);
+      margin: 10px 0;
+    }
+
+    .calc-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Galerie */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-slot {
+      height: 270px;
+    }
+
+    /* Ablauf */
+    .process-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .process-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      position: relative;
+    }
+
+    .process-step {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .process-card h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+
+    .process-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Kontakt */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 50px;
+    }
+
+    .info-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-item small {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 32px;
+      border-radius: 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #D2D5DC;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .nav-menu { display: none; }
+      .hero-grid,
+      .ba-wrapper,
+      .calc-box,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+      .bento-card.span-7,
+      .bento-card.span-5,
+      .bento-card.span-4 {
+        grid-column: span 12;
+      }
+      .process-row,
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding-top: 120px; }
+      .hero-metrics { grid-template-columns: 1fr; gap: 14px; }
+      .process-row,
+      .projects-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-box { padding: 24px; }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <!-- Schwebende Navigation -->
+  <header class="navbar">
+    <a href="#top" class="brand brand-font">
+      <span class="brand-mark">Z</span>
+      <span>ZEPA<span style="color:var(--gold)">.</span></span>
+    </a>
+    <nav class="nav-menu">
+      <a href="#vorher-nachher">Vorher / Nachher</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#rechner">Richtpreis-Rechner</a>
+      <a href="#projekte">Einsätze</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#kontakt" class="btn-gold">Besichtigung anfragen ↗</a>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            ZEPA · Entrümpelung &amp; Räumung
+          </div>
+          <h1>
+            VOLLGESTELLT REIN.
+            <span class="gold">BESENREIN RAUS.</span>
+          </h1>
+          <p class="hero-lead">
+            Ob Messie-Wohnung, Nachlass, Keller oder Gewerbefläche: Wir packen an, sortieren, entsorgen fachgerecht und übergeben jedes Objekt schlüsselfertig und besenrein – alles aus einer Hand.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#rechner" class="btn-gold">Kostenrahmen berechnen ↗</a>
+            <a href="#vorher-nachher" class="btn-ghost">Effekt testen</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>100%</strong>
+              <span>Besenreine Übergabe</span>
+            </div>
+            <div class="metric">
+              <strong>24–48h</strong>
+              <span>Kurzfristige Termine</span>
+            </div>
+            <div class="metric">
+              <strong>Festpreis</strong>
+              <span>Nach Besichtigung</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="hero-showcase-tag">ZEPA EINSATZ-SHOWCASE</div>
+          <label class="upload-box hero-upload">
+            <input type="file" accept="image/*" aria-label="Titelbild hochladen">
+            <div class="upload-placeholder">
+              <div class="upload-icon">+</div>
+              <strong>Titelbild / Transporter / Logo einfügen</strong>
+              <small>Klicken, um euer Hauptbild direkt anzuzeigen</small>
+            </div>
+          </label>
+          <div class="showcase-footer">
+            <span><strong>Status:</strong> Einsatzbereit mit eigenem Fuhrpark</span>
+            <span style="color:var(--gold); font-weight:700;">● Direkt vor Ort</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Laufband -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>★ HAUSHALTSAUFLÖSUNG</span>
+        <span>★ BESENREINE ÜBERGABE</span>
+        <span>★ KELLER &amp; DACHBODEN</span>
+        <span>★ FACHGERECHTE ENTSORGUNG</span>
+        <span>★ WERTANRECHNUNG MÖGLICH</span>
+        <span>★ DISKRET &amp; ZUVERLÄSSIG</span>
+        <span>★ HAUSHALTSAUFLÖSUNG</span>
+        <span>★ BESENREINE ÜBERGABE</span>
+        <span>★ KELLER &amp; DACHBODEN</span>
+        <span>★ FACHGERECHTE ENTSORGUNG</span>
+        <span>★ WERTANRECHNUNG MÖGLICH</span>
+        <span>★ DISKRET &amp; ZUVERLÄSSIG</span>
+      </div>
+    </div>
+
+    <!-- Interaktiver Vorher / Nachher Vergleich -->
+    <section class="section ba-section" id="vorher-nachher">
+      <div class="container ba-wrapper">
+        <div class="ba-stage" id="baStage">
+          <span class="ba-label left">VORHER · VOLL</span>
+          <span class="ba-label right">NACHHER · ZEPA BESENREIN</span>
+
+          <!-- Nachher Ebene -->
+          <div class="ba-layer ba-after" id="baAfterLayer">
+            <div class="ba-visual-card">
+              <h4 style="color:var(--gold)">Übergabefertig im Tageslicht</h4>
+              <p>Komplett geräumt, demontiert, gefegt und bereit für Vermieter, Verkauf oder Renovierung.</p>
+            </div>
+          </div>
+
+          <!-- Vorher Ebene -->
+          <div class="ba-layer ba-before" id="baBeforeLayer">
+            <div class="ba-visual-card">
+              <h4>Überfüllte Räume &amp; Altlasten</h4>
+              <p>Sperrmüll, alte Möbel, Elektrogeräte und jahrelang gesammelter Hausrat ohne Überblick.</p>
+            </div>
+          </div>
+
+          <!-- Trennlinie & Regler -->
+          <div class="ba-divider" id="baDivider">
+            <div class="ba-handle">⇄</div>
+          </div>
+          <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Vorher Nachher Vergleich schieben">
+        </div>
+
+        <div class="ba-controls">
+          <div class="sec-kicker">DER ZEPA-EFFEKT</div>
+          <h2 class="sec-title">ZIEH DEN REGLER.<br><span style="color:var(--gold)">SIEH DEN UNTERSCHIED.</span></h2>
+          <p style="color:var(--text-muted); margin:0;">
+            Schiebe den goldenen Regler über das Bild. Du kannst hier auch direkt eure eigenen Vorher- und Nachher-Fotos von der Baustelle hineinladen und live vergleichen.
+          </p>
+          <div class="ba-upload-row">
+            <label class="upload-box mini-upload">
+              <input type="file" accept="image/*" id="uploadBefore" aria-label="Vorher-Foto hochladen">
+              <div class="upload-placeholder">
+                <strong>+ Vorher-Bild</strong>
+                <small>Zustand vor Räumung</small>
+              </div>
+            </label>
+            <label class="upload-box mini-upload">
+              <input type="file" accept="image/*" id="uploadAfter" aria-label="Nachher-Foto hochladen">
+              <div class="upload-placeholder">
+                <strong>+ Nachher-Bild</strong>
+                <small>Besenreines Ergebnis</small>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento-Grid Leistungen -->
+    <section class="section" id="leistungen">
+      <div class="container">
+        <div class="sec-kicker">UNSERE LEISTUNGEN</div>
+        <h2 class="sec-title">KEIN UMWEG.<br><span style="color:var(--gold)">ALLES AUS EINER HAND.</span></h2>
+        <p class="sec-sub">Wir übernehmen nicht nur das Schleppen, sondern auf Wunsch auch Demontage, Rückbau und die komplette Entsorgung mit Nachweis.</p>
+
+        <div class="bento-grid">
+          <article class="bento-card featured span-7">
+            <div>
+              <span class="bento-num">01 · KERNKOMPETENZ</span>
+              <h3>Komplette Haushalts- &amp; Wohnungsauflösungen</h3>
+              <p>Vom Dachboden bis zum Keller: Wir räumen komplette Häuser und Wohnungen termingerecht, inklusive Küchenabbau, Lampendemontage und besenreiner Übergabe an die Hausverwaltung.</p>
+            </div>
+            <a href="#kontakt" class="bento-link">Termin vereinbaren ↗</a>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <span class="bento-num">02 · SCHNELL &amp; SAUBER</span>
+              <h3>Keller, Garage &amp; Dachboden</h3>
+              <p>Schluss mit vollgestellten Abstellflächen. Wir schaffen in wenigen Stunden wieder echten Platz – auch bei engen Treppenhäusern.</p>
+            </div>
+            <a href="#kontakt" class="bento-link">Platz schaffen ↗</a>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <span class="bento-num">03 · DISKRET</span>
+              <h3>Nachlass &amp; Messie-Räumung</h3>
+              <p>Respektvoll, diskret und ohne Vorurteile. Wir arbeiten strukturiert und kümmern uns auch um stark vernachlässigte Objekte.</p>
+            </div>
+            <a href="#kontakt" class="bento-link">Diskret anfragen ↗</a>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <span class="bento-num">04 · GEWERBE</span>
+              <h3>Büro-, Lager- &amp; Betriebsraumung</h3>
+              <p>Schnelle Räumung von Ladenlokalen, Praxen und Lagerhallen – auf Wunsch auch am Wochenende, damit euer Betrieb weiterläuft.</p>
+            </div>
+            <a href="#kontakt" class="bento-link">Gewerbe-Anfrage ↗</a>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <span class="bento-num">05 · RÜCKBAU</span>
+              <h3>Tapeten, Böden &amp; Entkernung</h3>
+              <p>Wir entfernen alte Teppiche, Laminat, Holzdecken oder nichttragende Einbauten und bereiten alles für die Renovierung vor.</p>
+            </div>
+            <a href="#kontakt" class="bento-link">Umfang klären ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interaktiver Richtpreis-Rechner -->
+    <section class="section" id="rechner" style="padding-top: 20px;">
+      <div class="container">
+        <div class="calc-box">
+          <div>
+            <div class="sec-kicker">TRANSPARENTE ORIENTIERUNG</div>
+            <h2 class="sec-title" style="font-size: clamp(1.8rem, 3.2vw, 2.5rem);">RICHTPREIS-RECHNER</h2>
+            <p style="color:var(--text-muted); margin-bottom:26px;">Wähle Objektart und Füllgrad für eine erste grobe Einschätzung. Den verbindlichen Festpreis erhältst du kostenlos nach kurzer Besichtigung.</p>
+
+            <div class="calc-group">
+              <label>1. Was soll geräumt werden?</label>
+              <div class="pill-row" id="objTypeGroup">
+                <button type="button" class="pill-btn active" data-base="350" data-label="Keller / Garage">Keller / Garage</button>
+                <button type="button" class="pill-btn" data-base="690" data-label="1–2 Zimmer Wohnung">1–2 Zi. Wohnung</button>
+                <button type="button" class="pill-btn" data-base="1150" data-label="3–4 Zimmer Wohnung">3–4 Zi. Wohnung</button>
+                <button type="button" class="pill-btn" data-base="1850" data-label="Komplettes Haus">Komplettes Haus</button>
+              </div>
+            </div>
+
+            <div class="calc-group" style="margin-bottom:0;">
+              <label>2. Füllgrad &amp; Aufwand: <span id="fillLabel" style="color:var(--gold);">Normal (50%)</span></label>
+              <input type="range" min="1" max="3" value="2" class="range-slider" id="fillSlider">
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <small>Unverbindlicher Richtwert (inkl. Entsorgung)</small>
+            <div class="calc-price" id="calcPrice">ca. 690 € – 950 €</div>
+            <div class="calc-meta" id="calcDesc">1–2 Personen · Dauer ca. 1 Einsatztag · Besenrein</div>
+            <button type="button" class="btn-gold" id="applyCalcBtn" style="width:100%;">Diese Auswahl anfragen ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section class="section" id="projekte">
+      <div class="container">
+        <div class="sec-kicker">EINSATZ-GALERIE</div>
+        <h2 class="sec-title">SAUBERE ARBEIT<br><span style="color:var(--gold)">IN BILDERN.</span></h2>
+        <p class="sec-sub">Hier könnt ihr eure eigenen Fotos von leeren Räumen, eurem ZEPA-Transporter oder Container-Einsätzen einfügen.</p>
+
+        <div class="projects-grid">
+          <label class="upload-box project-slot">
+            <input type="file" accept="image/*" aria-label="Einsatzfoto 1 hochladen">
+            <div class="upload-placeholder">
+              <div class="upload-icon">+</div>
+              <strong>Einsatz 01 · Foto laden</strong>
+              <small>z. B. Besenreine Wohnung</small>
+            </div>
+          </label>
+          <label class="upload-box project-slot">
+            <input type="file" accept="image/*" aria-label="Einsatzfoto 2 hochladen">
+            <div class="upload-placeholder">
+              <div class="upload-icon">+</div>
+              <strong>Einsatz 02 · Foto laden</strong>
+              <small>z. B. Fuhrpark &amp; Container</small>
+            </div>
+          </label>
+          <label class="upload-box project-slot">
+            <input type="file" accept="image/*" aria-label="Einsatzfoto 3 hochladen">
+            <div class="upload-placeholder">
+              <div class="upload-icon">+</div>
+              <strong>Einsatz 03 · Foto laden</strong>
+              <small>z. B. Keller-Räumung</small>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablauf -->
+    <section class="section" style="background: var(--bg-elevated); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="sec-kicker">SO LÄUFT ES AB</div>
+        <h2 class="sec-title">IN 4 SCHRITTEN<br><span style="color:var(--gold)">WIEDER FREI.</span></h2>
+        <div class="process-row" style="margin-top:40px;">
+          <div class="process-card">
+            <div class="process-step">01</div>
+            <h3>Anfrage senden</h3>
+            <p>Kurze Nachricht oder Fotos schicken – wir melden uns umgehend bei dir zurück.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-step">02</div>
+            <h3>Kostenlose Besichtigung</h3>
+            <p>Wir schauen uns das Objekt vor Ort an und nennen dir einen klaren Festpreis.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-step">03</div>
+            <h3>Zupackende Räumung</h3>
+            <p>Unser Team räumt, demontiert und entsorgt alles fachgerecht zum Wunschtermin.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-step">04</div>
+            <h3>Besenreine Übergabe</h3>
+            <p>Du nimmst die leeren, sauberen Räume ab – stressfrei und ohne Nacharbeit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section class="section" id="kontakt">
+      <div class="container contact-wrap">
+        <div>
+          <div class="sec-kicker">DIREKTER DRAHT</div>
+          <h2 class="sec-title">BEREIT FÜR<br><span style="color:var(--gold)">KLARSCHIFF?</span></h2>
+          <p style="color:var(--text-muted); margin-bottom:28px;">
+            Schreib uns, was geräumt werden soll. Auf Wunsch kannst du uns vorab auch einfach Fotos per WhatsApp schicken.
+          </p>
+
+          <div class="info-item">
+            <small>TELEFON &amp; WHATSAPP</small>
+            <strong>Telefonnummer hier eintragen</strong>
+          </div>
+          <div class="info-item">
+            <small>EINSATZGEBIET</small>
+            <strong>Stadt / Region hier eintragen</strong>
+          </div>
+          <div class="info-item">
+            <small>VERFÜGBARKEIT</small>
+            <strong>Mo – Sa · Kurzfristige Termine möglich</strong>
+          </div>
+        </div>
+
+        <form class="form-grid" id="zepaForm">
+          <div class="form-field">
+            <label for="cName">Name *</label>
+            <input id="cName" name="name" placeholder="Dein Name" required>
+          </div>
+          <div class="form-field">
+            <label for="cPhone">Telefon / WhatsApp *</label>
+            <input id="cPhone" name="phone" placeholder="Für Rückfragen" required>
+          </div>
+          <div class="form-field">
+            <label for="cCity">Ort / PLZ</label>
+            <input id="cCity" name="city" placeholder="z. B. 48369 Saerbeck">
+          </div>
+          <div class="form-field">
+            <label for="cType">Objektart</label>
+            <select id="cType" name="type">
+              <option>Wohnung / Haushaltsauflösung</option>
+              <option>Keller / Garage / Dachboden</option>
+              <option>Komplettes Haus</option>
+              <option>Gewerbe / Büro / Lager</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="cMsg">Details zur Räumung</label>
+            <textarea id="cMsg" name="msg" placeholder="Etage, Aufzug vorhanden, ungefähre Größe oder Wunschtermin …"></textarea>
+          </div>
+          <div class="form-field full">
+            <button type="submit" class="btn-gold" style="width:100%;">Unverbindliche Anfrage senden ↗</button>
+            <div class="status-msg" id="formStatus" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <a href="#top" class="brand brand-font" style="font-size:1.1rem;">
+        <span class="brand-mark" style="width:28px; height:28px; font-size:0.9rem;">Z</span>
+        <span>ZEPA<span style="color:var(--gold)">.</span></span>
+      </a>
+      <div>© <span id="year"></span> ZEPA Entrümpelung · Alle Rechte vorbehalten</div>
+      <div style="display:flex; gap:18px;">
+        <a href="#kontakt">Impressum</a>
+        <a href="#kontakt">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Bild-Upload für alle Showcase- & Galerie-Felder
+    document.querySelectorAll('.upload-box input[type="file"]').forEach(input => {
+      if (input.id === 'uploadBefore' || input.id === 'uploadAfter') return;
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          let img = input.parentElement.querySelector('img');
+          if (!img) {
+            img = document.createElement('img');
+            input.parentElement.appendChild(img);
+          }
+          img.src = reader.result;
+          input.parentElement.classList.add('has-img');
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // 2. Interaktiver Vorher/Nachher-Slider
+    const baRange = document.getElementById('baRange');
+    const baBeforeLayer = document.getElementById('baBeforeLayer');
+    const baDivider = document.getElementById('baDivider');
+
+    baRange.addEventListener('input', () => {
+      const val = baRange.value;
+      baBeforeLayer.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      baDivider.style.left = `${val}%`;
+    });
+
+    function bindCompareUpload(inputId, targetLayer) {
+      document.getElementById(inputId).addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          targetLayer.style.backgroundImage = `url('${reader.result}')`;
+          targetLayer.style.backgroundSize = 'cover';
+          targetLayer.style.backgroundPosition = 'center';
+          const card = targetLayer.querySelector('.ba-visual-card');
+          if (card) card.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    bindCompareUpload('uploadBefore', baBeforeLayer);
+    bindCompareUpload('uploadAfter', document.getElementById('baAfterLayer'));
+
+    // 3. Richtpreis-Rechner
+    let basePrice = 350;
+    let selectedLabel = 'Keller / Garage';
+    const fillSlider = document.getElementById('fillSlider');
+    const fillLabel = document.getElementById('fillLabel');
+    const calcPrice = document.getElementById('calcPrice');
+    const calcDesc = document.getElementById('calcDesc');
+
+    function updateCalc() {
+      const level = parseInt(fillSlider.value, 10);
+      const mult = level === 1 ? 0.75 : level === 2 ? 1 : 1.45;
+      const labels = { 1: 'Leicht (wenig Inventar)', 2: 'Normal (50%)', 3: 'Stark gefüllt / Messie' };
+      const teams = { 1: '1–2 Personen · ca. 2–4 Std.', 2: '2–3 Personen · ca. 1 Einsatztag', 3: '3–4 Personen · inkl. Container' };
+
+      fillLabel.textContent = labels[level];
+      const low = Math.round((basePrice * mult) / 10) * 10;
+      const high = Math.round((low * 1.35) / 10) * 10;
+      calcPrice.textContent = `ca. ${low} € – ${high} €`;
+      calcDesc.textContent = `${teams[level]} · Besenrein`;
+    }
+
+    document.querySelectorAll('#objTypeGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#objTypeGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        basePrice = parseInt(btn.dataset.base, 10);
+        selectedLabel = btn.dataset.label;
+        updateCalc();
+      });
+    });
+
+    fillSlider.addEventListener('input', updateCalc);
+    updateCalc();
+
+    document.getElementById('applyCalcBtn').addEventListener('click', () => {
+      document.getElementById('cMsg').value =
+        `Anfrage aus Richtpreis-Rechner:\nObjekt: ${selectedLabel}\nFüllgrad: ${fillLabel.textContent}\nGeschätzter Rahmen: ${calcPrice.textContent}\n\nBitte um Rückruf zur Besichtigung.`;
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 4. Kontaktformular
+    document.getElementById('zepaForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const to = 'INFO@ZEPA-ENTRUEMPELUNG.DE'; // HIER DIE E-MAIL DEINES KOLLEGEN EINTRAGEN
+      const subject = encodeURIComponent(`ZEPA Anfrage – ${f.get('type')} (${f.get('city') || 'Ort offen'})`);
+      const body = encodeURIComponent(
+        `Name: ${f.get('name')}\nTelefon: ${f.get('phone')}\nOrt/PLZ: ${f.get('city')}\nObjektart: ${f.get('type')}\n\nNachricht:\n${f.get('msg')}`
+      );
+      document.getElementById('formStatus').textContent = 'E-Mail-Entwurf wird geöffnet …';
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

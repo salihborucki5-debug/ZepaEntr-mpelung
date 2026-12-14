@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#141517">
-  <meta name="description" content="ZEPA Entrümpelung & Haushaltsauflösung – Schnell, diskret, besenrein. Alles aus einer Hand.">
-  <title>ZEPA — Entrümpelung & Haushaltsauflösung</title>
+  <meta name="theme-color" content="#1C1D1F">
+  <meta name="description" content="ZEPA Entrümpelung & Haushaltsauflösung – Diskret, zupackend, besenrein. Kostenlose Besichtigung und verbindlicher Festpreis.">
+  <title>ZEPA | Entrümpelung, Haushaltsauflösung &amp; Besenreine Räumung</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
 
     :root {
-      --bg: #141517;
-      --bg-elevated: #1C1D1F;
-      --bg-card: #222427;
+      --bg-dark: #1C1D1F;
+      --bg-darker: #141517;
+      --bg-card: #242629;
+      --bg-card-hover: #2B2D31;
       --gold: #D4AF37;
-      --gold-light: #F3D97E;
-      --gold-glow: rgba(212, 175, 55, 0.22);
+      --gold-hover: #E5C158;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(212, 175, 55, 0.38);
       --white: #FFFFFF;
-      --text-muted: #A1A5AE;
+      --text-muted: #B4B8C0;
       --border: rgba(255, 255, 255, 0.09);
-      --border-gold: rgba(212, 175, 55, 0.45);
-      --max: 1220px;
-      --radius: 14px;
+      --max: 1200px;
+      --radius: 16px;
     }
 
     * {
@@ -34,17 +35,18 @@
 
     body {
       margin: 0;
-      background-color: var(--bg);
+      background-color: var(--bg-dark);
       color: var(--white);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    h1, h2, h3, h4, .brand-font {
-      font-family: 'Montserrat', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
+    h1, h2, h3, h4, .heading-font {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
     }
 
     a {
@@ -52,7 +54,7 @@
       text-decoration: none;
     }
 
-    button, input, select, textarea {
+    button, input, textarea, select {
       font: inherit;
     }
 
@@ -61,246 +63,487 @@
       margin: 0 auto;
     }
 
-    /* Subtiles Architektur-Raster im Hintergrund */
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    /* Schwebende Navigation */
-    .navbar {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(var(--max), calc(100% - 32px));
-      z-index: 100;
-      background: rgba(20, 21, 23, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 14px 10px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 900;
-      font-size: 1.35rem;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--gold), #9E7E1E);
-      display: grid;
-      place-items: center;
-      color: #141517;
-      font-weight: 900;
-      font-size: 1.1rem;
-      box-shadow: 0 0 20px var(--gold-glow);
-    }
-
-    .nav-menu {
-      display: flex;
-      gap: 28px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #D2D5DC;
-    }
-
-    .nav-menu a:hover {
-      color: var(--gold);
-    }
-
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, var(--gold), #C49B27);
-      color: #141517;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 13px 22px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 24px var(--gold-glow);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.38);
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--white);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 13px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 150px 0 95px;
-      position: relative;
+    /* 1. Top-Leiste (wie Referenz) */
+    .top-bar {
+      background: var(--bg-darker);
       border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 8px 0;
+      position: relative;
+      z-index: 60;
     }
 
-    .hero-glow {
-      position: absolute;
-      top: -120px;
-      right: 10%;
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .badge {
+    .top-bar-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .top-bar-badges span.dot {
+      color: var(--gold);
+    }
+
+    .top-bar-phone {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      font-size: 0.74rem;
+      color: var(--white);
       font-weight: 700;
-      letter-spacing: 0.12em;
+      transition: color 0.2s;
+    }
+
+    .top-bar-phone:hover {
+      color: var(--gold);
+    }
+
+    /* 2. Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(28, 29, 31, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-inner {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-wrap img {
+      height: 46px;
+      width: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .logo-fallback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-fallback .gold-bar {
+      display: inline-block;
+      width: 6px;
+      height: 26px;
+      background: var(--gold);
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #E2E4E9;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1C1D1F;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.24);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.36);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* 3. Großes Main-Bild (Parallax Hero, der beim Runterscrollen mitgeht) */
+    .hero-parallax {
+      position: relative;
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--bg-darker);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: -12% 0;
+      background-image:
+        radial-gradient(circle at 75% 35%, rgba(212, 175, 55, 0.22), transparent 55%),
+        linear-gradient(135deg, #2A2C30 0%, #161719 100%);
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(20, 21, 23, 0.94) 0%,
+        rgba(28, 29, 31, 0.82) 52%,
+        rgba(28, 29, 31, 0.45) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding: 85px 0;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 22px;
     }
 
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5.4vw, 4.3rem);
+      margin: 0 0 20px;
     }
 
-    .hero h1 {
-      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
-      font-weight: 900;
-      line-height: 0.96;
-      margin: 0 0 24px;
-    }
-
-    .hero h1 .gold {
+    .hero-content h1 span {
       color: var(--gold);
       display: block;
     }
 
-    .hero-lead {
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      max-width: 540px;
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: #DCE0E7;
       margin: 0 0 34px;
+      max-width: 580px;
     }
 
-    .hero-cta-row {
+    .hero-cta-group {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    .metric strong {
-      display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .metric span {
-      font-size: 0.78rem;
+    .hero-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.88rem;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
     }
 
-    /* Hero Visuelle Karte & Upload */
-    .hero-showcase {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      position: relative;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    .hero-trust-row div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .hero-showcase-tag {
+    .hero-trust-row strong {
+      color: var(--white);
+    }
+
+    /* Dezenter Upload-Button unten rechts am Hero-Bild */
+    .hero-upload-trigger {
       position: absolute;
-      top: 32px;
-      left: 32px;
-      z-index: 3;
-      background: rgba(20, 21, 23, 0.88);
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      font-size: 0.72rem;
+      right: 24px;
+      bottom: 24px;
+      z-index: 4;
+      background: rgba(20, 21, 23, 0.85);
+      border: 1px solid var(--gold-border);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
     }
 
-    .upload-box {
+    .hero-upload-trigger:hover {
+      background: var(--gold);
+      color: #1C1D1F;
+    }
+
+    /* Scroll-Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sektionen Basis */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-darker);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 54px;
+    }
+
+    .kicker {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.95rem, 3.8vw, 2.9rem);
+      margin: 0 0 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    /* 4. Google Bewertungen Karussell (wie Referenz) */
+    .rating-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-top: 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .reviews-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .circle-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .circle-arrow:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .reviews-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(33.333% - 14px);
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+    }
+
+    .reviews-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .review-card {
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s;
+    }
+
+    .review-card:hover {
+      border-color: var(--gold-border);
+    }
+
+    .review-text {
+      color: #E2E5EC;
+      font-size: 0.93rem;
+      margin: 14px 0 22px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .reviewer small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* 5. Über ZEPA & Haltung (Split-Sektion) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .photo-card {
       position: relative;
-      border-radius: 12px;
+      height: 440px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--gold-border);
       overflow: hidden;
-      background: #18191B;
-      border: 1px dashed rgba(212, 175, 55, 0.4);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -308,237 +551,249 @@
       text-align: center;
       padding: 24px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .upload-box:hover {
-      border-color: var(--gold);
-      background: #1F2124;
-    }
-
-    .upload-box input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .upload-box img {
+    .photo-card img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 1;
     }
 
-    .upload-box.has-img .upload-placeholder {
+    .photo-card input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .photo-card.has-img .placeholder-ui {
       opacity: 0;
     }
 
-    .upload-placeholder {
+    .placeholder-ui {
       pointer-events: none;
-      transition: opacity 0.2s;
     }
 
-    .upload-icon {
-      width: 44px;
-      height: 44px;
+    .placeholder-badge {
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: rgba(212, 175, 55, 0.14);
+      background: var(--gold-soft);
       color: var(--gold);
       display: grid;
       place-items: center;
-      margin: 0 auto 10px;
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .upload-placeholder strong {
-      display: block;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .upload-placeholder small {
-      color: var(--text-muted);
-      font-size: 0.76rem;
-    }
-
-    .hero-upload {
-      height: 430px;
-    }
-
-    .showcase-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      padding: 8px 6px 2px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .showcase-footer strong {
-      color: var(--white);
-    }
-
-    /* Laufband / Marquee */
-    .ticker {
-      background: var(--gold);
-      color: #141517;
-      padding: 13px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .ticker-track {
-      display: inline-flex;
-      gap: 36px;
-      animation: marquee 26s linear infinite;
-    }
-
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* Sektions-Header */
-    .section {
-      padding: 100px 0;
-    }
-
-    .sec-kicker {
-      color: var(--gold);
-      font-size: 0.76rem;
+      margin: 0 auto 12px;
+      font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
     }
 
-    .sec-title {
-      font-size: clamp(2rem, 4.2vw, 3.3rem);
-      font-weight: 900;
-      line-height: 1.04;
-      margin: 0 0 16px;
+    .empathy-banner {
+      background: linear-gradient(135deg, #252629 0%, #1C1D1F 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    .sec-sub {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 0 46px;
-    }
-
-    /* Interaktiver Vorher/Nachher Slider */
-    .ba-section {
-      background: var(--bg-elevated);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .ba-wrapper {
+    .empathy-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 40px;
-      align-items: center;
+      place-items: center;
+      margin: 0 auto 20px;
     }
 
-    .ba-stage {
-      position: relative;
-      height: 440px;
+    /* 6. Leistungen 6er-Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-border);
+      background: var(--bg-card-hover);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-weight: 800;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin: 0 0 10px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    /* 7. Warum ZEPA Checkliste */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .trust-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+    }
+
+    .trust-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #1C1D1F;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    /* 8. Vorher-Nachher-Vergleichs-Slider (3 nebeneinander wie Referenz!) */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .ba-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ba-viewport {
+      position: relative;
+      height: 310px;
+      overflow: hidden;
       user-select: none;
       background: #141517;
     }
 
-    .ba-layer {
+    .ba-img-after,
+    .ba-img-before {
       position: absolute;
       inset: 0;
+      background-size: cover;
+      background-position: center;
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 28px;
+      align-items: flex-end;
+      padding: 16px;
     }
 
-    /* Standardmäßige illustrierte Vorher/Nachher-Ansicht (ersetzbar durch eigene Fotos) */
-    .ba-after {
-      background:
-        radial-gradient(circle at 75% 25%, rgba(212, 175, 55, 0.28), transparent 55%),
-        linear-gradient(135deg, #2B2E33 0%, #1C1D1F 100%);
+    /* Standard-Illustrationen für Vorher / Nachher (jederzeit durch echte Fotos ersetzbar) */
+    .ba-img-after {
+      background-image:
+        radial-gradient(circle at 70% 25%, rgba(212, 175, 55, 0.25), transparent 60%),
+        linear-gradient(135deg, #2D3035 0%, #1E2023 100%);
     }
 
-    .ba-before {
-      background:
-        repeating-linear-gradient(45deg, #18181A, #18181A 14px, #121214 14px, #121214 28px);
+    .ba-img-before {
+      background-image:
+        repeating-linear-gradient(-45deg, #161719, #161719 12px, #111214 12px, #111214 24px);
       clip-path: inset(0 50% 0 0);
     }
 
-    .ba-label {
+    .ba-tag {
       position: absolute;
-      top: 20px;
-      padding: 6px 14px;
+      top: 14px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       z-index: 3;
+      pointer-events: none;
     }
 
-    .ba-label.left {
-      left: 20px;
+    .ba-tag.before {
+      left: 14px;
       background: rgba(20, 21, 23, 0.85);
-      color: var(--text-muted);
+      color: var(--white);
       border: 1px solid var(--border);
     }
 
-    .ba-label.right {
-      right: 20px;
+    .ba-tag.after {
+      right: 14px;
       background: var(--gold);
-      color: #141517;
+      color: #1C1D1F;
     }
 
-    .ba-divider {
+    .ba-line {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 50%;
-      width: 3px;
+      width: 2px;
       background: var(--gold);
-      box-shadow: 0 0 18px var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
       z-index: 4;
       pointer-events: none;
     }
 
-    .ba-handle {
+    .ba-knob {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 46px;
-      height: 46px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: var(--gold);
-      color: #141517;
+      color: #1C1D1F;
+      font-weight: 900;
+      font-size: 0.85rem;
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 1rem;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
     }
 
-    .ba-range {
+    .ba-input {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -549,849 +804,967 @@
       margin: 0;
     }
 
-    .ba-visual-card {
+    .ba-hint-pill {
       background: rgba(20, 21, 23, 0.78);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      max-width: 340px;
-      backdrop-filter: blur(8px);
-    }
-
-    .ba-visual-card h4 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-    }
-
-    .ba-visual-card p {
-      margin: 0;
-      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
-    .ba-controls {
+    .ba-body {
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+      flex: 1;
     }
 
-    .ba-upload-row {
+    .ba-body h3 {
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .ba-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .ba-upload-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
     }
 
-    .mini-upload {
-      height: 92px;
-      padding: 12px;
+    .mini-file-btn {
+      position: relative;
+      background: var(--bg-darker);
+      border: 1px dashed var(--gold-border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      cursor: pointer;
+      overflow: hidden;
     }
 
-    /* Bento-Grid Leistungen */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
+    .mini-file-btn:hover {
+      background: var(--gold-soft);
     }
 
-    .bento-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 30px;
+    .mini-file-btn input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* 9. FAQ Akkordeon (wie Referenz) */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      gap: 12px;
     }
 
-    .bento-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-gold);
-    }
-
-    .bento-card.span-7 { grid-column: span 7; }
-    .bento-card.span-5 { grid-column: span 5; }
-    .bento-card.span-4 { grid-column: span 4; }
-    .bento-card.featured {
-      background: linear-gradient(145deg, #25241D 0%, #1C1D1F 70%);
-      border-color: var(--border-gold);
-    }
-
-    .bento-num {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.16em;
-      margin-bottom: 18px;
-      display: block;
-    }
-
-    .bento-card h3 {
-      font-size: 1.35rem;
-      margin: 0 0 10px;
-    }
-
-    .bento-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin: 0 0 22px;
-    }
-
-    .bento-link {
-      color: var(--gold);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Interaktiver Richtpreis- & Volumenrechner */
-    .calc-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      padding: 40px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .calc-group {
-      margin-bottom: 24px;
-    }
-
-    .calc-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #D2D5DC;
-      margin-bottom: 10px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .pill-btn {
-      background: var(--bg);
+    .faq-item {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s;
     }
 
-    .pill-btn.active,
-    .pill-btn:hover {
-      border-color: var(--gold);
-      color: var(--white);
-      background: rgba(212, 175, 55, 0.12);
+    .faq-item.open {
+      border-color: var(--gold-border);
     }
 
-    .range-slider {
+    .faq-question {
       width: 100%;
-      accent-color: var(--gold);
+      background: none;
+      border: none;
+      color: var(--white);
+      padding: 20px 24px;
+      text-align: left;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
       cursor: pointer;
     }
 
-    .calc-result {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 30px;
-      text-align: center;
-    }
-
-    .calc-result small {
-      display: block;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-size: 0.72rem;
-    }
-
-    .calc-price {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 900;
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold-soft);
       color: var(--gold);
-      margin: 10px 0;
-    }
-
-    .calc-meta {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
-
-    /* Galerie */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .project-slot {
-      height: 270px;
-    }
-
-    /* Ablauf */
-    .process-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .process-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      position: relative;
-    }
-
-    .process-step {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
       display: grid;
       place-items: center;
-      margin-bottom: 18px;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease;
     }
 
-    .process-card h3 {
-      font-size: 1.05rem;
-      margin: 0 0 8px;
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+      background: var(--gold);
+      color: #1C1D1F;
     }
 
-    .process-card p {
-      font-size: 0.88rem;
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 24px 22px;
       color: var(--text-muted);
-      margin: 0;
+      font-size: 0.94rem;
     }
 
-    /* Kontakt */
-    .contact-wrap {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 50px;
-    }
-
-    .info-item {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .info-item small {
-      display: block;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 4px;
+    /* 10. Kontaktformular & Regionen */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 44px;
+      max-width: 880px;
+      margin: 0 auto;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 32px;
-      border-radius: 18px;
+      gap: 16px;
     }
 
-    .form-field {
+    .form-group {
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .form-field.full {
+    .form-group.full {
       grid-column: 1 / -1;
     }
 
-    .form-field label {
-      font-size: 0.74rem;
+    .form-group label {
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #D2D5DC;
+      color: #DCE0E7;
     }
 
-    .form-field input,
-    .form-field select,
-    .form-field textarea {
-      background: var(--bg);
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg-darker);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 13px 15px;
+      padding: 14px 16px;
       color: var(--white);
       outline: none;
       transition: border-color 0.2s;
     }
 
-    .form-field input:focus,
-    .form-field select:focus,
-    .form-field textarea:focus {
+    .form-group input:focus,
+    .form-group textarea:focus {
       border-color: var(--gold);
     }
 
-    .form-field textarea {
-      min-height: 110px;
+    .form-group textarea {
+      min-height: 115px;
       resize: vertical;
     }
 
-    .status-msg {
-      color: var(--gold-light);
-      font-size: 0.85rem;
-      margin-top: 6px;
+    .hp-field {
+      display: none;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row input {
+      margin-top: 4px;
+      accent-color: var(--gold);
+    }
+
+    .regions-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .region-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
     /* Footer */
     footer {
+      background: var(--bg-darker);
       border-top: 1px solid var(--border);
-      padding: 34px 0;
+      padding: 40px 0 90px;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
     }
 
-    .footer-row {
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Fixierte Mobile Action-Bar unten (wie Referenz) */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: rgba(20, 21, 23, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--gold-border);
+      padding: 10px 16px;
+      gap: 10px;
+    }
+
+    .mobile-sticky-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 999px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
     }
 
     /* Responsive */
-    @media (max-width: 920px) {
-      .nav-menu { display: none; }
-      .hero-grid,
-      .ba-wrapper,
-      .calc-box,
-      .contact-wrap {
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .split-grid,
+      .ba-grid,
+      .services-grid {
         grid-template-columns: 1fr;
       }
-      .bento-card.span-7,
-      .bento-card.span-5,
-      .bento-card.span-4 {
-        grid-column: span 12;
+      .reviews-track {
+        grid-auto-columns: calc(85% - 10px);
       }
-      .process-row,
-      .projects-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .hero { padding-top: 120px; }
-      .hero-metrics { grid-template-columns: 1fr; gap: 14px; }
-      .process-row,
-      .projects-grid,
+      .trust-grid,
       .form-grid {
         grid-template-columns: 1fr;
       }
-      .calc-box { padding: 24px; }
+      .contact-card {
+        padding: 26px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mobile-sticky-bar {
+        display: flex;
+      }
+      .nav-actions .btn-outline {
+        display: none;
+      }
+      .hero-parallax {
+        min-height: 78vh;
+      }
     }
   </style>
 </head>
-<body class="grid-bg">
+<body>
 
-  <!-- Schwebende Navigation -->
-  <header class="navbar">
-    <a href="#top" class="brand brand-font">
-      <span class="brand-mark">Z</span>
-      <span>ZEPA<span style="color:var(--gold)">.</span></span>
-    </a>
-    <nav class="nav-menu">
-      <a href="#vorher-nachher">Vorher / Nachher</a>
-      <a href="#leistungen">Leistungen</a>
-      <a href="#rechner">Richtpreis-Rechner</a>
-      <a href="#projekte">Einsätze</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-    <a href="#kontakt" class="btn-gold">Besichtigung anfragen ↗</a>
-  </header>
-
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-glow"></div>
-      <div class="container hero-grid">
-        <div>
-          <div class="badge">
-            <span class="badge-dot"></span>
-            ZEPA · Entrümpelung &amp; Räumung
-          </div>
-          <h1>
-            VOLLGESTELLT REIN.
-            <span class="gold">BESENREIN RAUS.</span>
-          </h1>
-          <p class="hero-lead">
-            Ob Messie-Wohnung, Nachlass, Keller oder Gewerbefläche: Wir packen an, sortieren, entsorgen fachgerecht und übergeben jedes Objekt schlüsselfertig und besenrein – alles aus einer Hand.
-          </p>
-          <div class="hero-cta-row">
-            <a href="#rechner" class="btn-gold">Kostenrahmen berechnen ↗</a>
-            <a href="#vorher-nachher" class="btn-ghost">Effekt testen</a>
-          </div>
-          <div class="hero-metrics">
-            <div class="metric">
-              <strong>100%</strong>
-              <span>Besenreine Übergabe</span>
-            </div>
-            <div class="metric">
-              <strong>24–48h</strong>
-              <span>Kurzfristige Termine</span>
-            </div>
-            <div class="metric">
-              <strong>Festpreis</strong>
-              <span>Nach Besichtigung</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-showcase">
-          <div class="hero-showcase-tag">ZEPA EINSATZ-SHOWCASE</div>
-          <label class="upload-box hero-upload">
-            <input type="file" accept="image/*" aria-label="Titelbild hochladen">
-            <div class="upload-placeholder">
-              <div class="upload-icon">+</div>
-              <strong>Titelbild / Transporter / Logo einfügen</strong>
-              <small>Klicken, um euer Hauptbild direkt anzuzeigen</small>
-            </div>
-          </label>
-          <div class="showcase-footer">
-            <span><strong>Status:</strong> Einsatzbereit mit eigenem Fuhrpark</span>
-            <span style="color:var(--gold); font-weight:700;">● Direkt vor Ort</span>
-          </div>
-        </div>
+  <!-- Top-Vertrauensleiste -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-badges">
+        <span>Diskret</span>
+        <span class="dot">·</span>
+        <span>Zupackend</span>
+        <span class="dot">·</span>
+        <span>Kostenlose Besichtigung</span>
       </div>
-    </section>
+      <a href="tel:+491700000000" class="top-bar-phone">
+        <span>Melden Sie sich gerne bei uns:</span>
+        <span style="color:var(--gold)">0170 0000000</span>
+      </a>
+    </div>
+  </div>
 
-    <!-- Laufband -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>★ HAUSHALTSAUFLÖSUNG</span>
-        <span>★ BESENREINE ÜBERGABE</span>
-        <span>★ KELLER &amp; DACHBODEN</span>
-        <span>★ FACHGERECHTE ENTSORGUNG</span>
-        <span>★ WERTANRECHNUNG MÖGLICH</span>
-        <span>★ DISKRET &amp; ZUVERLÄSSIG</span>
-        <span>★ HAUSHALTSAUFLÖSUNG</span>
-        <span>★ BESENREINE ÜBERGABE</span>
-        <span>★ KELLER &amp; DACHBODEN</span>
-        <span>★ FACHGERECHTE ENTSORGUNG</span>
-        <span>★ WERTANRECHNUNG MÖGLICH</span>
-        <span>★ DISKRET &amp; ZUVERLÄSSIG</span>
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#start" class="logo-wrap" title="ZEPA Startseite">
+        <img src="zepa-logo.png" alt="ZEPA Logo" id="headerLogoImg" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+        <div class="logo-fallback" id="logoFallback" style="display:none;">
+          <span class="gold-bar"></span>
+          <span>ZEPA<span style="color:var(--gold)">.</span></span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#start">Startseite</a>
+        <a href="#leistungen">Unsere Leistungen</a>
+        <a href="#ergebnisse">Vorher / Nachher</a>
+        <a href="#ueber-uns">Über ZEPA</a>
+        <a href="#faq">Häufige Fragen</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+491700000000" class="btn btn-outline">Jetzt Anrufen</a>
+        <a href="#kontakt" class="btn btn-gold">Anfrage senden</a>
       </div>
     </div>
+  </header>
 
-    <!-- Interaktiver Vorher / Nachher Vergleich -->
-    <section class="section ba-section" id="vorher-nachher">
-      <div class="container ba-wrapper">
-        <div class="ba-stage" id="baStage">
-          <span class="ba-label left">VORHER · VOLL</span>
-          <span class="ba-label right">NACHHER · ZEPA BESENREIN</span>
+  <main>
+    <!-- Großes Main-Bild mit Parallax-Scroll-Effekt -->
+    <section class="hero-parallax" id="start">
+      <div class="hero-bg-layer" id="heroBgLayer"></div>
+      <div class="hero-overlay"></div>
 
-          <!-- Nachher Ebene -->
-          <div class="ba-layer ba-after" id="baAfterLayer">
-            <div class="ba-visual-card">
-              <h4 style="color:var(--gold)">Übergabefertig im Tageslicht</h4>
-              <p>Komplett geräumt, demontiert, gefegt und bereit für Vermieter, Verkauf oder Renovierung.</p>
-            </div>
-          </div>
-
-          <!-- Vorher Ebene -->
-          <div class="ba-layer ba-before" id="baBeforeLayer">
-            <div class="ba-visual-card">
-              <h4>Überfüllte Räume &amp; Altlasten</h4>
-              <p>Sperrmüll, alte Möbel, Elektrogeräte und jahrelang gesammelter Hausrat ohne Überblick.</p>
-            </div>
-          </div>
-
-          <!-- Trennlinie & Regler -->
-          <div class="ba-divider" id="baDivider">
-            <div class="ba-handle">⇄</div>
-          </div>
-          <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Vorher Nachher Vergleich schieben">
-        </div>
-
-        <div class="ba-controls">
-          <div class="sec-kicker">DER ZEPA-EFFEKT</div>
-          <h2 class="sec-title">ZIEH DEN REGLER.<br><span style="color:var(--gold)">SIEH DEN UNTERSCHIED.</span></h2>
-          <p style="color:var(--text-muted); margin:0;">
-            Schiebe den goldenen Regler über das Bild. Du kannst hier auch direkt eure eigenen Vorher- und Nachher-Fotos von der Baustelle hineinladen und live vergleichen.
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-pill">ZEPA · Entrümpelung &amp; Räumung aus einer Hand</div>
+          <h1>
+            ZEPA –
+            <span>Zupackend. Sauber. Besenrein.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Ihr erfahrener Partner für Haushaltsauflösungen, Keller- und Wohnungsräumungen sowie besenreine Übergaben – schnell, diskret und zum transparenten Festpreis.
           </p>
-          <div class="ba-upload-row">
-            <label class="upload-box mini-upload">
-              <input type="file" accept="image/*" id="uploadBefore" aria-label="Vorher-Foto hochladen">
-              <div class="upload-placeholder">
-                <strong>+ Vorher-Bild</strong>
-                <small>Zustand vor Räumung</small>
-              </div>
-            </label>
-            <label class="upload-box mini-upload">
-              <input type="file" accept="image/*" id="uploadAfter" aria-label="Nachher-Foto hochladen">
-              <div class="upload-placeholder">
-                <strong>+ Nachher-Bild</strong>
-                <small>Besenreines Ergebnis</small>
-              </div>
-            </label>
+          <div class="hero-cta-group">
+            <a href="tel:+491700000000" class="btn btn-gold">Jetzt Anrufen</a>
+            <a href="#kontakt" class="btn btn-outline">Jetzt Anfrage senden</a>
+          </div>
+          <div class="hero-trust-row">
+            <div><span style="color:var(--gold)">★</span> <strong>Kostenlose Besichtigung</strong> vor Ort</div>
+            <div><span style="color:var(--gold)">★</span> <strong>100 % Festpreisgarantie</strong> ohne Nachkosten</div>
+            <div><span style="color:var(--gold)">★</span> <strong>Fachgerechte Entsorgung</strong></div>
           </div>
         </div>
       </div>
+
+      <!-- Direktes Austauschen des Hero-Hintergrundbildes -->
+      <label class="hero-upload-trigger" title="Eigenes großes Titelbild einsetzen">
+        <input type="file" accept="image/*" id="heroBgInput" style="display:none;">
+        <span>+ Hauptbild austauschen</span>
+      </label>
     </section>
 
-    <!-- Bento-Grid Leistungen -->
-    <section class="section" id="leistungen">
+    <!-- Bewertungen Karussell -->
+    <section class="section reveal" id="bewertungen">
       <div class="container">
-        <div class="sec-kicker">UNSERE LEISTUNGEN</div>
-        <h2 class="sec-title">KEIN UMWEG.<br><span style="color:var(--gold)">ALLES AUS EINER HAND.</span></h2>
-        <p class="sec-sub">Wir übernehmen nicht nur das Schleppen, sondern auf Wunsch auch Demontage, Rückbau und die komplette Entsorgung mit Nachweis.</p>
-
-        <div class="bento-grid">
-          <article class="bento-card featured span-7">
-            <div>
-              <span class="bento-num">01 · KERNKOMPETENZ</span>
-              <h3>Komplette Haushalts- &amp; Wohnungsauflösungen</h3>
-              <p>Vom Dachboden bis zum Keller: Wir räumen komplette Häuser und Wohnungen termingerecht, inklusive Küchenabbau, Lampendemontage und besenreiner Übergabe an die Hausverwaltung.</p>
-            </div>
-            <a href="#kontakt" class="bento-link">Termin vereinbaren ↗</a>
-          </article>
-
-          <article class="bento-card span-5">
-            <div>
-              <span class="bento-num">02 · SCHNELL &amp; SAUBER</span>
-              <h3>Keller, Garage &amp; Dachboden</h3>
-              <p>Schluss mit vollgestellten Abstellflächen. Wir schaffen in wenigen Stunden wieder echten Platz – auch bei engen Treppenhäusern.</p>
-            </div>
-            <a href="#kontakt" class="bento-link">Platz schaffen ↗</a>
-          </article>
-
-          <article class="bento-card span-4">
-            <div>
-              <span class="bento-num">03 · DISKRET</span>
-              <h3>Nachlass &amp; Messie-Räumung</h3>
-              <p>Respektvoll, diskret und ohne Vorurteile. Wir arbeiten strukturiert und kümmern uns auch um stark vernachlässigte Objekte.</p>
-            </div>
-            <a href="#kontakt" class="bento-link">Diskret anfragen ↗</a>
-          </article>
-
-          <article class="bento-card span-4">
-            <div>
-              <span class="bento-num">04 · GEWERBE</span>
-              <h3>Büro-, Lager- &amp; Betriebsraumung</h3>
-              <p>Schnelle Räumung von Ladenlokalen, Praxen und Lagerhallen – auf Wunsch auch am Wochenende, damit euer Betrieb weiterläuft.</p>
-            </div>
-            <a href="#kontakt" class="bento-link">Gewerbe-Anfrage ↗</a>
-          </article>
-
-          <article class="bento-card span-4">
-            <div>
-              <span class="bento-num">05 · RÜCKBAU</span>
-              <h3>Tapeten, Böden &amp; Entkernung</h3>
-              <p>Wir entfernen alte Teppiche, Laminat, Holzdecken oder nichttragende Einbauten und bereiten alles für die Renovierung vor.</p>
-            </div>
-            <a href="#kontakt" class="bento-link">Umfang klären ↗</a>
-          </article>
+        <div class="section-header">
+          <span class="kicker">Kundenstimmen</span>
+          <h2>Menschen vertrauen ZEPA – weil wir Wort halten</h2>
+          <p>Echte Erfahrungen von Privatkunden, Angehörigen, Vermietern und Hausverwaltungen.</p>
+          <div class="rating-summary">
+            <span>5,0</span>
+            <span class="stars">★★★★★</span>
+            <span style="color:var(--text-muted); font-weight:500;">Verifizierte Bewertungen</span>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Interaktiver Richtpreis-Rechner -->
-    <section class="section" id="rechner" style="padding-top: 20px;">
-      <div class="container">
-        <div class="calc-box">
-          <div>
-            <div class="sec-kicker">TRANSPARENTE ORIENTIERUNG</div>
-            <h2 class="sec-title" style="font-size: clamp(1.8rem, 3.2vw, 2.5rem);">RICHTPREIS-RECHNER</h2>
-            <p style="color:var(--text-muted); margin-bottom:26px;">Wähle Objektart und Füllgrad für eine erste grobe Einschätzung. Den verbindlichen Festpreis erhältst du kostenlos nach kurzer Besichtigung.</p>
+        <div class="reviews-controls">
+          <button type="button" class="circle-arrow" id="revPrev" aria-label="Vorherige Bewertung">❮</button>
+          <button type="button" class="circle-arrow" id="revNext" aria-label="Nächste Bewertung">❯</button>
+        </div>
 
-            <div class="calc-group">
-              <label>1. Was soll geräumt werden?</label>
-              <div class="pill-row" id="objTypeGroup">
-                <button type="button" class="pill-btn active" data-base="350" data-label="Keller / Garage">Keller / Garage</button>
-                <button type="button" class="pill-btn" data-base="690" data-label="1–2 Zimmer Wohnung">1–2 Zi. Wohnung</button>
-                <button type="button" class="pill-btn" data-base="1150" data-label="3–4 Zimmer Wohnung">3–4 Zi. Wohnung</button>
-                <button type="button" class="pill-btn" data-base="1850" data-label="Komplettes Haus">Komplettes Haus</button>
+        <div class="reviews-track" id="reviewsTrack">
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">„Vom ersten Anruf bis zur besenreinen Übergabe lief alles absolut reibungslos. Das Team von ZEPA hat die komplette Wohnung inklusive Keller in Rekordzeit geräumt und alles sauber hinterlassen.“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">MK</div>
+              <div>
+                <strong>Markus K.</strong>
+                <small>Haushaltsauflösung · vor 1 Woche</small>
               </div>
             </div>
+          </article>
 
-            <div class="calc-group" style="margin-bottom:0;">
-              <label>2. Füllgrad &amp; Aufwand: <span id="fillLabel" style="color:var(--gold);">Normal (50%)</span></label>
-              <input type="range" min="1" max="3" value="2" class="range-slider" id="fillSlider">
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">„Sehr zuverlässige, zupackende Truppe! Keine versteckten Kosten, pünktlich auf die Minute und unglaublich ordentlich gearbeitet. Der Vermieter hat die Wohnung ohne Beanstandung abgenommen.“</p>
             </div>
-          </div>
+            <div class="reviewer">
+              <div class="avatar">SL</div>
+              <div>
+                <strong>Sabine L.</strong>
+                <small>Wohnungsräumung · vor 3 Wochen</small>
+              </div>
+            </div>
+          </article>
 
-          <div class="calc-result">
-            <small>Unverbindlicher Richtwert (inkl. Entsorgung)</small>
-            <div class="calc-price" id="calcPrice">ca. 690 € – 950 €</div>
-            <div class="calc-meta" id="calcDesc">1–2 Personen · Dauer ca. 1 Einsatztag · Besenrein</div>
-            <button type="button" class="btn-gold" id="applyCalcBtn" style="width:100%;">Diese Auswahl anfragen ↗</button>
-          </div>
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">„Wir mussten kurzfristig ein komplettes Haus mit Dachboden und Garage entrümpeln lassen. ZEPA hat sofort einen Besichtigungstermin möglich gemacht und alles aus einer Hand erledigt.“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">TH</div>
+              <div>
+                <strong>Thomas H.</strong>
+                <small>Hausräumung · vor 1 Monat</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">„Diskret, freundlich und extrem fleißig. Selbst sperrige Einbauschränke und alte Bodenbeläge wurden sauber demontiert und abtransportiert. Klare Weiterempfehlung!“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">AR</div>
+              <div>
+                <strong>Andreas R.</strong>
+                <small>Gewerbe &amp; Keller · vor 2 Monaten</small>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Galerie -->
-    <section class="section" id="projekte">
-      <div class="container">
-        <div class="sec-kicker">EINSATZ-GALERIE</div>
-        <h2 class="sec-title">SAUBERE ARBEIT<br><span style="color:var(--gold)">IN BILDERN.</span></h2>
-        <p class="sec-sub">Hier könnt ihr eure eigenen Fotos von leeren Räumen, eurem ZEPA-Transporter oder Container-Einsätzen einfügen.</p>
+    <!-- Über uns Split-Sektion -->
+    <section class="section section-alt reveal" id="ueber-uns">
+      <div class="container split-grid">
+        <label class="photo-card" id="teamPhotoSlot">
+          <input type="file" accept="image/*" aria-label="Teamfoto oder ZEPA-Transporter hochladen">
+          <div class="placeholder-ui">
+            <div class="placeholder-badge">+</div>
+            <strong style="display:block; margin-bottom:6px;">Team- / Transporter-Foto einfügen</strong>
+            <span style="color:var(--text-muted); font-size:0.86rem;">Klicken, um euer Einsatzfoto oder euer ZEPA-Logo zu zeigen</span>
+          </div>
+        </label>
 
-        <div class="projects-grid">
-          <label class="upload-box project-slot">
-            <input type="file" accept="image/*" aria-label="Einsatzfoto 1 hochladen">
-            <div class="upload-placeholder">
-              <div class="upload-icon">+</div>
-              <strong>Einsatz 01 · Foto laden</strong>
-              <small>z. B. Besenreine Wohnung</small>
-            </div>
-          </label>
-          <label class="upload-box project-slot">
-            <input type="file" accept="image/*" aria-label="Einsatzfoto 2 hochladen">
-            <div class="upload-placeholder">
-              <div class="upload-icon">+</div>
-              <strong>Einsatz 02 · Foto laden</strong>
-              <small>z. B. Fuhrpark &amp; Container</small>
-            </div>
-          </label>
-          <label class="upload-box project-slot">
-            <input type="file" accept="image/*" aria-label="Einsatzfoto 3 hochladen">
-            <div class="upload-placeholder">
-              <div class="upload-icon">+</div>
-              <strong>Einsatz 03 · Foto laden</strong>
-              <small>z. B. Keller-Räumung</small>
-            </div>
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ablauf -->
-    <section class="section" style="background: var(--bg-elevated); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-      <div class="container">
-        <div class="sec-kicker">SO LÄUFT ES AB</div>
-        <h2 class="sec-title">IN 4 SCHRITTEN<br><span style="color:var(--gold)">WIEDER FREI.</span></h2>
-        <div class="process-row" style="margin-top:40px;">
-          <div class="process-card">
-            <div class="process-step">01</div>
-            <h3>Anfrage senden</h3>
-            <p>Kurze Nachricht oder Fotos schicken – wir melden uns umgehend bei dir zurück.</p>
-          </div>
-          <div class="process-card">
-            <div class="process-step">02</div>
-            <h3>Kostenlose Besichtigung</h3>
-            <p>Wir schauen uns das Objekt vor Ort an und nennen dir einen klaren Festpreis.</p>
-          </div>
-          <div class="process-card">
-            <div class="process-step">03</div>
-            <h3>Zupackende Räumung</h3>
-            <p>Unser Team räumt, demontiert und entsorgt alles fachgerecht zum Wunschtermin.</p>
-          </div>
-          <div class="process-card">
-            <div class="process-step">04</div>
-            <h3>Besenreine Übergabe</h3>
-            <p>Du nimmst die leeren, sauberen Räume ab – stressfrei und ohne Nacharbeit.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kontakt -->
-    <section class="section" id="kontakt">
-      <div class="container contact-wrap">
         <div>
-          <div class="sec-kicker">DIREKTER DRAHT</div>
-          <h2 class="sec-title">BEREIT FÜR<br><span style="color:var(--gold)">KLARSCHIFF?</span></h2>
-          <p style="color:var(--text-muted); margin-bottom:28px;">
-            Schreib uns, was geräumt werden soll. Auf Wunsch kannst du uns vorab auch einfach Fotos per WhatsApp schicken.
+          <span class="kicker">Das ist ZEPA</span>
+          <h2 style="font-size: clamp(1.9rem, 3.5vw, 2.7rem); margin: 0 0 18px;">
+            Wir packen an, wo andere aufgeben – sauber &amp; verlässlich
+          </h2>
+          <p style="color:var(--text-muted);">
+            Eine anstehende Entrümpelung oder Haushaltsauflösung kostet oft viel Zeit, Kraft und Nerven. Genau hier nehmen wir Ihnen die komplette Arbeit ab – mit klaren Absprachen, eigenem Fuhrpark und echter Handschlagqualität.
           </p>
-
-          <div class="info-item">
-            <small>TELEFON &amp; WHATSAPP</small>
-            <strong>Telefonnummer hier eintragen</strong>
-          </div>
-          <div class="info-item">
-            <small>EINSATZGEBIET</small>
-            <strong>Stadt / Region hier eintragen</strong>
-          </div>
-          <div class="info-item">
-            <small>VERFÜGBARKEIT</small>
-            <strong>Mo – Sa · Kurzfristige Termine möglich</strong>
+          <p style="color:var(--text-muted);">
+            Als erfahrener Profi für saubere Lösungen sorgen wir dafür, dass jeder Raum nach unserem Einsatz wieder hell, frei und besenrein übergeben werden kann.
+          </p>
+          <div style="margin-top: 26px;">
+            <a href="#kontakt" class="btn btn-gold">Kostenlose Besichtigung vereinbaren</a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <form class="form-grid" id="zepaForm">
-          <div class="form-field">
-            <label for="cName">Name *</label>
-            <input id="cName" name="name" placeholder="Dein Name" required>
+    <!-- Zentrierte Haltungs-Box (wie Referenz) -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="empathy-banner">
+          <div class="empathy-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
           </div>
-          <div class="form-field">
-            <label for="cPhone">Telefon / WhatsApp *</label>
-            <input id="cPhone" name="phone" placeholder="Für Rückfragen" required>
+          <h2 style="font-size: clamp(1.65rem, 3vw, 2.3rem); margin: 0 0 14px;">
+            Wenn der Platz fehlt – und eine schnelle Lösung gebraucht wird
+          </h2>
+          <p style="color:var(--text-muted); max-width: 680px; margin: 0 auto 14px;">
+            Egal ob Nachlass, Umzug, Mietwechsel oder stark zugestellte Räume: Wir arbeiten diskret, strukturiert und ohne Umwege. Was erhalten bleiben soll, wird sorgfältig aussortiert – der Rest fachgerecht abtransportiert.
+          </p>
+          <p style="color:var(--gold); font-weight: 700; margin: 0;">
+            Ein Anruf genügt – wir kümmern uns um den Rest.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leistungen 6er-Grid -->
+    <section class="section section-alt reveal" id="leistungen">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Unsere Leistungen</span>
+          <h2>Alles aus einer Hand – für Ordnung, Platz &amp; Sicherheit</h2>
+          <p>Von der einzelnen Kellerparzelle bis zur kompletten Immobilie inklusive Rückbau und Endreinigung.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">01</div>
+            <h3>Haushalts- &amp; Wohnungsauflösung</h3>
+            <p>Komplette Räumung von Wohnungen und Häusern vom Dachboden bis in den Keller – termingerecht und besenrein.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">02</div>
+            <h3>Keller-, Dachboden- &amp; Garagenräumung</h3>
+            <p>Schnelles Freiräumen vollgestellter Abstellflächen, Schuppen und Garagen inklusive Abtransport von Sperrmüll.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">03</div>
+            <h3>Besenreine Übergabe &amp; Grundreinigung</h3>
+            <p>Wir hinterlassen alle Räume sauber gefegt und übergabefertig für Vermieter, Hausverwaltung oder Verkauf.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">04</div>
+            <h3>Demontage &amp; Rückbauarbeiten</h3>
+            <p>Fachgerechter Abbau von Einbauküchen, Schränken, Lampen sowie Entfernung alter Teppiche, Tapeten und Laminat.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">05</div>
+            <h3>Gewerbe-, Büro- &amp; Lagerräumung</h3>
+            <p>Effiziente Räumung von Büros, Ladenlokalen, Praxen und Lagerhallen – flexibel planbar ohne Betriebsstörung.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">06</div>
+            <h3>Diskrete Räumung &amp; Wertanrechnung</h3>
+            <p>Respektvoller Umgang mit Erinnerungsstücken sowie faire Anrechnung verwertbarer Möbel und Gegenstände.</p>
+          </article>
+        </div>
+
+        <div style="text-align: center; margin-top: 38px;">
+          <a href="#kontakt" class="btn btn-gold">Jetzt unverbindliches Angebot anfordern</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warum ZEPA Checkliste (wie Referenz) -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Ihre Vorteile</span>
+          <h2>Warum Sie bei ZEPA in besten Händen sind</h2>
+          <p>Klare Abläufe, verlässliche Termine und ein Ergebnis, das sofort überzeugt.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-item"><span class="trust-check">✓</span><span>Kostenlose Besichtigung &amp; verbindlicher Festpreis</span></div>
+          <div class="trust-item"><span class="trust-check">✓</span><span>Besenreine Übergabe garantiert</span></div>
+          <div class="trust-item"><span class="trust-check">✓</span><span>100 % diskrete &amp; zuverlässige Abwicklung</span></div>
+          <div class="trust-item"><span class="trust-check">✓</span><span>Eigene Transporter, Container &amp; Profi-Ausrüstung</span></div>
+          <div class="trust-item"><span class="trust-check">✓</span><span>Umweltgerechte Trennung &amp; Entsorgung</span></div>
+          <div class="trust-item"><span class="trust-check">✓</span><span>Kurzfristige Einsatztermine möglich</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Interaktive Vorher-Nachher-Vergleiche nebeneinander (exakt wie Referenz) -->
+    <section class="section section-alt reveal" id="ergebnisse">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Vorher / Nachher</span>
+          <h2>Ergebnisse, die man sieht – Qualität, auf die man baut</h2>
+          <p>Ziehen Sie den Regler nach links oder rechts. Sie können hier auch direkt Ihre eigenen Vorher- und Nachher-Fotos hineinladen.</p>
+        </div>
+
+        <div class="ba-grid">
+          <!-- Vergleich 1 -->
+          <article class="ba-card">
+            <div class="ba-viewport">
+              <span class="ba-tag before">Vorher</span>
+              <span class="ba-tag after">Nachher</span>
+              <div class="ba-img-after" id="afterBg1">
+                <span class="ba-hint-pill">Besenrein &amp; lichtdurchflutet</span>
+              </div>
+              <div class="ba-img-before" id="beforeBg1">
+                <span class="ba-hint-pill">Vollgestellt vor Einsatz</span>
+              </div>
+              <div class="ba-line"><div class="ba-knob">❮❯</div></div>
+              <input type="range" min="0" max="100" value="50" class="ba-input" aria-label="Vorher Nachher Küche vergleichen">
+            </div>
+            <div class="ba-body">
+              <h3>Küche &amp; Wohnbereich</h3>
+              <p>Komplette Räumung inklusive Demontage der Einbauten und besenreiner Übergabe.</p>
+              <div class="ba-upload-btns">
+                <label class="mini-file-btn">+ Vorher-Foto<input type="file" accept="image/*" data-target="beforeBg1"></label>
+                <label class="mini-file-btn">+ Nachher-Foto<input type="file" accept="image/*" data-target="afterBg1"></label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vergleich 2 -->
+          <article class="ba-card">
+            <div class="ba-viewport">
+              <span class="ba-tag before">Vorher</span>
+              <span class="ba-tag after">Nachher</span>
+              <div class="ba-img-after" id="afterBg2">
+                <span class="ba-hint-pill">Leerer Raum bereit zur Übergabe</span>
+              </div>
+              <div class="ba-img-before" id="beforeBg2">
+                <span class="ba-hint-pill">Alter Hausrat &amp; Sperrmüll</span>
+              </div>
+              <div class="ba-line"><div class="ba-knob">❮❯</div></div>
+              <input type="range" min="0" max="100" value="50" class="ba-input" aria-label="Vorher Nachher Wohnraum vergleichen">
+            </div>
+            <div class="ba-body">
+              <h3>Wohnraum nach Haushaltsauflösung</h3>
+              <p>Sortiert, abtransportiert und sauber gefegt – innerhalb eines Einsatztages erledigt.</p>
+              <div class="ba-upload-btns">
+                <label class="mini-file-btn">+ Vorher-Foto<input type="file" accept="image/*" data-target="beforeBg2"></label>
+                <label class="mini-file-btn">+ Nachher-Foto<input type="file" accept="image/*" data-target="afterBg2"></label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vergleich 3 -->
+          <article class="ba-card">
+            <div class="ba-viewport">
+              <span class="ba-tag before">Vorher</span>
+              <span class="ba-tag after">Nachher</span>
+              <div class="ba-img-after" id="afterBg3">
+                <span class="ba-hint-pill">Sauberer Keller im Tageslicht</span>
+              </div>
+              <div class="ba-img-before" id="beforeBg3">
+                <span class="ba-hint-pill">Überfüllter Kellerraum</span>
+              </div>
+              <div class="ba-line"><div class="ba-knob">❮❯</div></div>
+              <input type="range" min="0" max="100" value="50" class="ba-input" aria-label="Vorher Nachher Keller vergleichen">
+            </div>
+            <div class="ba-body">
+              <h3>Keller &amp; Lagerfläche</h3>
+              <p>Fachgerechte Entsorgung von Altlasten, Regalen und Gerümpel bis in die letzte Ecke.</p>
+              <div class="ba-upload-btns">
+                <label class="mini-file-btn">+ Vorher-Foto<input type="file" accept="image/*" data-target="beforeBg3"></label>
+                <label class="mini-file-btn">+ Nachher-Foto<input type="file" accept="image/*" data-target="afterBg3"></label>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Akkordeon (wie Referenz) -->
+    <section class="section reveal" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Häufige Fragen</span>
+          <h2>Klare Antworten auf Ihre wichtigsten Fragen</h2>
+          <p>Transparent von Anfang an – damit Sie genau wissen, wie eine Räumung mit ZEPA abläuft.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Was kostet eine Entrümpelung und wie entsteht der Preis?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Jedes Objekt ist unterschiedlich. Deshalb kommen wir kostenlos zur Besichtigung vorbei, schätzen Volumen, Etage und Aufwand ein und nennen Ihnen direkt einen transparenten Festpreis inklusive Anfahrt, Arbeitszeit und Entsorgung.
+              </div>
+            </div>
           </div>
-          <div class="form-field">
-            <label for="cCity">Ort / PLZ</label>
-            <input id="cCity" name="city" placeholder="z. B. 48369 Saerbeck">
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Wie kurzfristig ist ein Termin bei ZEPA möglich?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Dank unseres eigenen Fuhrparks und eingespielten Teams sind Besichtigungen oft innerhalb von 24 bis 48 Stunden möglich – und dringende Räumungen setzen wir ebenfalls kurzfristig um.
+              </div>
+            </div>
           </div>
-          <div class="form-field">
-            <label for="cType">Objektart</label>
-            <select id="cType" name="type">
-              <option>Wohnung / Haushaltsauflösung</option>
-              <option>Keller / Garage / Dachboden</option>
-              <option>Komplettes Haus</option>
-              <option>Gewerbe / Büro / Lager</option>
-              <option>Sonstiges</option>
-            </select>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Was bedeutet „besenreine Übergabe“ genau?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Nach dem vollständigen Abtransport aller Möbel, Gegenstände und Abfälle werden sämtliche Böden, Treppenhäuser und Zugangswege gründlich gefegt, sodass das Objekt direkt an den Vermieter oder Käufer übergeben werden kann.
+              </div>
+            </div>
           </div>
-          <div class="form-field full">
-            <label for="cMsg">Details zur Räumung</label>
-            <textarea id="cMsg" name="msg" placeholder="Etage, Aufzug vorhanden, ungefähre Größe oder Wunschtermin …"></textarea>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Können gut erhaltene Möbel oder Gegenstände angerechnet werden?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Ja. Verwertbare Möbel, Elektrogeräte oder Antiquitäten rechnen wir fair und transparent direkt auf den Gesamtpreis der Entrümpelung an.
+              </div>
+            </div>
           </div>
-          <div class="form-field full">
-            <button type="submit" class="btn-gold" style="width:100%;">Unverbindliche Anfrage senden ↗</button>
-            <div class="status-msg" id="formStatus" aria-live="polite"></div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Arbeitet ZEPA diskret und müssen wir während der Räumung vor Ort sein?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Absolut diskret und zuverlässig. Nach der Schlüsselübergabe übernehmen wir auf Wunsch die komplette Räumung selbstständig – Sie kommen erst zur fertigen, besenreinen Abnahme wieder vorbei.
+              </div>
+            </div>
           </div>
-        </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontaktformular & Einsatzgebiete -->
+    <section class="section section-alt reveal" id="kontakt">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Kontakt aufnehmen</span>
+          <h2>Bereit für freie Räume?</h2>
+          <p>Ihre Anfrage ist kostenlos und unverbindlich. Wir melden uns in der Regel innerhalb von 24 Stunden bei Ihnen.</p>
+        </div>
+
+        <div class="contact-card">
+          <form class="form-grid" id="zepaContactForm">
+            <div class="form-group">
+              <label for="fVorname">Vorname *</label>
+              <input id="fVorname" name="vorname" placeholder="Ihr Vorname" required>
+            </div>
+            <div class="form-group">
+              <label for="fNachname">Nachname *</label>
+              <input id="fNachname" name="nachname" placeholder="Ihr Nachname" required>
+            </div>
+            <div class="form-group">
+              <label for="fEmail">E-Mail *</label>
+              <input id="fEmail" name="email" type="email" placeholder="name@beispiel.de" required>
+            </div>
+            <div class="form-group">
+              <label for="fTelefon">Telefon / WhatsApp *</label>
+              <input id="fTelefon" name="telefon" placeholder="Für schnelle Rückfragen" required>
+            </div>
+            <div class="form-group full">
+              <label for="fOrt">Ort / PLZ des Objekts</label>
+              <input id="fOrt" name="ort" placeholder="z. B. 48369 Saerbeck / Münsterland">
+            </div>
+            <div class="form-group full">
+              <label for="fNachricht">Nachricht (Was soll geräumt werden?)</label>
+              <textarea id="fNachricht" name="nachricht" placeholder="Wohnung, Haus, Keller, Etage oder Wunschtermin …"></textarea>
+            </div>
+
+            <!-- Spamschutz-Honigtopf (wie Referenz) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="hpLeaveEmpty">Bitte leer lassen</label>
+              <input id="hpLeaveEmpty" name="website_url" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-group full">
+              <label class="checkbox-row">
+                <input type="checkbox" required>
+                <span>Ich habe die Datenschutzerklärung gelesen und bin mit der Verarbeitung meiner Angaben zur Kontaktaufnahme einverstanden.</span>
+              </label>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" class="btn btn-gold" style="width:100%; padding:16px;">Unverbindliche Anfrage senden</button>
+              <div id="formFeedback" style="color:var(--gold); font-size:0.88rem; margin-top:8px;"></div>
+            </div>
+          </form>
+        </div>
+
+        <div style="text-align:center; margin-top:54px;">
+          <span class="kicker">ZEPA in Ihrer Region</span>
+          <div class="regions-tags">
+            <span class="region-tag">Entrümpelung Saerbeck</span>
+            <span class="region-tag">Entrümpelung Münster</span>
+            <span class="region-tag">Entrümpelung Greven</span>
+            <span class="region-tag">Entrümpelung Emsdetten</span>
+            <span class="region-tag">Entrümpelung Rheine</span>
+            <span class="region-tag">Entrümpelung Ibbenbüren</span>
+            <span class="region-tag">Entrümpelung Osnabrück</span>
+            <span class="region-tag">Haushaltsauflösung NRW</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer>
-    <div class="container footer-row">
-      <a href="#top" class="brand brand-font" style="font-size:1.1rem;">
-        <span class="brand-mark" style="width:28px; height:28px; font-size:0.9rem;">Z</span>
-        <span>ZEPA<span style="color:var(--gold)">.</span></span>
-      </a>
-      <div>© <span id="year"></span> ZEPA Entrümpelung · Alle Rechte vorbehalten</div>
-      <div style="display:flex; gap:18px;">
+    <div class="container footer-inner">
+      <div class="logo-wrap">
+        <img src="zepa-logo.png" alt="ZEPA Logo" style="height:36px;" onerror="this.style.display='none';">
+        <strong style="color:var(--white)">ZEPA Entrümpelung</strong>
+      </div>
+      <div>© <span id="year"></span> ZEPA – Alle Rechte vorbehalten</div>
+      <div class="footer-links">
         <a href="#kontakt">Impressum</a>
         <a href="#kontakt">Datenschutz</a>
+        <a href="#kontakt">Kontakt</a>
       </div>
     </div>
   </footer>
 
+  <!-- Fixierte Mobile-Leiste unten (wie Referenz) -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:+491700000000" style="background:var(--bg-card); color:var(--white); border:1px solid var(--border);">Anrufen</a>
+    <a href="#kontakt" style="background:var(--gold); color:#1C1D1F;">Anfrage senden</a>
+  </div>
+
   <script>
-    // 1. Bild-Upload für alle Showcase- & Galerie-Felder
-    document.querySelectorAll('.upload-box input[type="file"]').forEach(input => {
-      if (input.id === 'uploadBefore' || input.id === 'uploadAfter') return;
-      input.addEventListener('change', () => {
-        const file = input.files && input.files[0];
-        if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          let img = input.parentElement.querySelector('img');
-          if (!img) {
-            img = document.createElement('img');
-            input.parentElement.appendChild(img);
-          }
-          img.src = reader.result;
-          input.parentElement.classList.add('has-img');
-        };
-        reader.readAsDataURL(file);
+    // 1. Parallax-Scroll-Effekt für das große Hauptbild im Hero
+    const heroBgLayer = document.getElementById('heroBgLayer');
+    const siteHeader = document.getElementById('siteHeader');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (heroBgLayer && y < window.innerHeight * 1.2) {
+        heroBgLayer.style.transform = `translate3d(0, ${y * 0.32}px, 0) scale(1.06)`;
+      }
+      siteHeader.classList.toggle('scrolled', y > 20);
+    }, { passive: true });
+
+    // Eigenes Hauptbild für den Parallax-Hero hochladen
+    document.getElementById('heroBgInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        heroBgLayer.style.backgroundImage = `url('${reader.result}')`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 2. Scroll-Reveal beim Runterscrollen
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Bewertungs-Karussell Pfeile
+    const reviewsTrack = document.getElementById('reviewsTrack');
+    document.getElementById('revPrev').addEventListener('click', () => {
+      reviewsTrack.scrollBy({ left: -380, behavior: 'smooth' });
+    });
+    document.getElementById('revNext').addEventListener('click', () => {
+      reviewsTrack.scrollBy({ left: 380, behavior: 'smooth' });
+    });
+
+    // 4. Team-Foto Upload
+    const teamSlot = document.getElementById('teamPhotoSlot');
+    teamSlot.querySelector('input').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let img = teamSlot.querySelector('img');
+        if (!img) {
+          img = document.createElement('img');
+          teamSlot.appendChild(img);
+        }
+        img.src = reader.result;
+        teamSlot.classList.add('has-img');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 5. Alle 3 Vorher-Nachher-Slider + Foto-Uploads
+    document.querySelectorAll('.ba-viewport').forEach(viewport => {
+      const input = viewport.querySelector('.ba-input');
+      const beforeLayer = viewport.querySelector('.ba-img-before');
+      const line = viewport.querySelector('.ba-line');
+
+      input.addEventListener('input', () => {
+        const val = input.value;
+        beforeLayer.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+        line.style.left = `${val}%`;
       });
     });
 
-    // 2. Interaktiver Vorher/Nachher-Slider
-    const baRange = document.getElementById('baRange');
-    const baBeforeLayer = document.getElementById('baBeforeLayer');
-    const baDivider = document.getElementById('baDivider');
-
-    baRange.addEventListener('input', () => {
-      const val = baRange.value;
-      baBeforeLayer.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
-      baDivider.style.left = `${val}%`;
-    });
-
-    function bindCompareUpload(inputId, targetLayer) {
-      document.getElementById(inputId).addEventListener('change', e => {
+    document.querySelectorAll('.mini-file-btn input').forEach(fileInput => {
+      fileInput.addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file || !file.type.startsWith('image/')) return;
+        const target = document.getElementById(fileInput.dataset.target);
         const reader = new FileReader();
         reader.onload = () => {
-          targetLayer.style.backgroundImage = `url('${reader.result}')`;
-          targetLayer.style.backgroundSize = 'cover';
-          targetLayer.style.backgroundPosition = 'center';
-          const card = targetLayer.querySelector('.ba-visual-card');
-          if (card) card.style.display = 'none';
+          target.style.backgroundImage = `url('${reader.result}')`;
+          const pill = target.querySelector('.ba-hint-pill');
+          if (pill) pill.style.display = 'none';
         };
         reader.readAsDataURL(file);
       });
-    }
-    bindCompareUpload('uploadBefore', baBeforeLayer);
-    bindCompareUpload('uploadAfter', document.getElementById('baAfterLayer'));
+    });
 
-    // 3. Richtpreis-Rechner
-    let basePrice = 350;
-    let selectedLabel = 'Keller / Garage';
-    const fillSlider = document.getElementById('fillSlider');
-    const fillLabel = document.getElementById('fillLabel');
-    const calcPrice = document.getElementById('calcPrice');
-    const calcDesc = document.getElementById('calcDesc');
-
-    function updateCalc() {
-      const level = parseInt(fillSlider.value, 10);
-      const mult = level === 1 ? 0.75 : level === 2 ? 1 : 1.45;
-      const labels = { 1: 'Leicht (wenig Inventar)', 2: 'Normal (50%)', 3: 'Stark gefüllt / Messie' };
-      const teams = { 1: '1–2 Personen · ca. 2–4 Std.', 2: '2–3 Personen · ca. 1 Einsatztag', 3: '3–4 Personen · inkl. Container' };
-
-      fillLabel.textContent = labels[level];
-      const low = Math.round((basePrice * mult) / 10) * 10;
-      const high = Math.round((low * 1.35) / 10) * 10;
-      calcPrice.textContent = `ca. ${low} € – ${high} €`;
-      calcDesc.textContent = `${teams[level]} · Besenrein`;
-    }
-
-    document.querySelectorAll('#objTypeGroup .pill-btn').forEach(btn => {
+    // 6. FAQ Akkordeon (+ / ×)
+    document.querySelectorAll('.faq-question').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#objTypeGroup .pill-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        basePrice = parseInt(btn.dataset.base, 10);
-        selectedLabel = btn.dataset.label;
-        updateCalc();
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
       });
     });
 
-    fillSlider.addEventListener('input', updateCalc);
-    updateCalc();
-
-    document.getElementById('applyCalcBtn').addEventListener('click', () => {
-      document.getElementById('cMsg').value =
-        `Anfrage aus Richtpreis-Rechner:\nObjekt: ${selectedLabel}\nFüllgrad: ${fillLabel.textContent}\nGeschätzter Rahmen: ${calcPrice.textContent}\n\nBitte um Rückruf zur Besichtigung.`;
-      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // 4. Kontaktformular
-    document.getElementById('zepaForm').addEventListener('submit', e => {
+    // 7. Kontaktformular mit Spamschutz
+    document.getElementById('zepaContactForm').addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(e.target);
+      if (f.get('website_url')) return; // Bot-Schutz
+
       const to = 'INFO@ZEPA-ENTRUEMPELUNG.DE'; // HIER DIE E-MAIL DEINES KOLLEGEN EINTRAGEN
-      const subject = encodeURIComponent(`ZEPA Anfrage – ${f.get('type')} (${f.get('city') || 'Ort offen'})`);
+      const subject = encodeURIComponent(`ZEPA Anfrage – ${f.get('vorname')} ${f.get('nachname')} (${f.get('ort') || 'Ort offen'})`);
       const body = encodeURIComponent(
-        `Name: ${f.get('name')}\nTelefon: ${f.get('phone')}\nOrt/PLZ: ${f.get('city')}\nObjektart: ${f.get('type')}\n\nNachricht:\n${f.get('msg')}`
+        `Name: ${f.get('vorname')} ${f.get('nachname')}\nE-Mail: ${f.get('email')}\nTelefon: ${f.get('telefon')}\nOrt/PLZ: ${f.get('ort')}\n\nNachricht:\n${f.get('nachricht')}`
       );
-      document.getElementById('formStatus').textContent = 'E-Mail-Entwurf wird geöffnet …';
+      document.getElementById('formFeedback').textContent = 'Vielen Dank! Ihr E-Mail-Programm wird für den vertraulichen Versand geöffnet …';
       window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
     });
 

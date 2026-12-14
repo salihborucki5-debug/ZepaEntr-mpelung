@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1C1D1F">
-  <meta name="description" content="ZEPA Entrümpelung & Haushaltsauflösung – Diskret, zupackend, besenrein. Kostenlose Besichtigung und verbindlicher Festpreis.">
-  <title>ZEPA | Entrümpelung, Haushaltsauflösung &amp; Besenreine Räumung</title>
+  <meta name="description" content="Zepa Entrümpelung, Abbruch & Entkernung – Diskret, zupackend, besenrein. Kostenlose Besichtigung und verbindlicher Festpreis.">
+  <title>Zepa Entrümpelung · Abbruch · Entkernung</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
 
@@ -279,7 +279,7 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 700px;
+      max-width: 720px;
       padding: 80px 0;
     }
 
@@ -313,7 +313,7 @@
       font-size: 1.12rem;
       color: #DCE0E7;
       margin: 0 0 34px;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .hero-cta-group {
@@ -418,17 +418,17 @@
       font-size: 1rem;
     }
 
-    /* Bewertungen Karussell */
+    /* Google-Rezensionen Karussell */
     .rating-summary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       background: var(--bg-card);
       border: 1px solid var(--gold-border);
-      padding: 7px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
       margin-top: 16px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
 
@@ -493,10 +493,27 @@
       border-color: var(--gold-border);
     }
 
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .review-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
     .review-text {
       color: #E2E5EC;
       font-size: 0.92rem;
-      margin: 12px 0 20px;
+      margin: 14px 0 20px;
     }
 
     .reviewer {
@@ -519,6 +536,7 @@
       font-size: 0.82rem;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .reviewer small {
@@ -588,7 +606,7 @@
       font-weight: 800;
     }
 
-    /* Leistungen 6er-Grid */
+    /* Leistungen 6er-Grid mit Hexagon-Icons */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -600,6 +618,9 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
@@ -609,18 +630,28 @@
       background: var(--bg-card-hover);
     }
 
-    .service-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--gold-soft);
+    .hex-badge {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 18px;
       color: var(--gold);
       display: grid;
       place-items: center;
-      margin-bottom: 16px;
-      font-weight: 800;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .hex-badge svg.hex-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hex-badge svg.hex-icon {
+      width: 24px;
+      height: 24px;
+      position: relative;
+      z-index: 1;
     }
 
     .service-card h3 {
@@ -632,6 +663,29 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       margin: 0;
+    }
+
+    .services-more-note {
+      margin-top: 34px;
+      text-align: center;
+      padding: 18px 24px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px dashed var(--gold-border);
+      color: #E2E5EC;
+      font-size: 0.96rem;
+    }
+
+    .services-more-note strong {
+      color: var(--gold);
+    }
+
+    .services-more-note a {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin-left: 6px;
     }
 
     /* Vorher-Nachher-Vergleichs-Slider */
@@ -983,8 +1037,8 @@
   <!-- Sticky Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
-      <a href="#start" class="logo-wrap" title="ZEPA Startseite">
-        <img src="zepa-logo.png" alt="ZEPA Logo" id="headerLogoImg" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+      <a href="#start" class="logo-wrap" title="Zepa Startseite">
+        <img src="zepa-logo.png" alt="Zepa Logo" id="headerLogoImg" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
         <div class="logo-fallback" id="logoFallback" style="display:none;">
           <span class="gold-bar"></span>
           <span>ZEPA<span style="color:var(--gold)">.</span></span>
@@ -993,7 +1047,8 @@
 
       <nav class="nav-links">
         <a href="#start">Startseite</a>
-        <a href="#ueber-uns">Über ZEPA</a>
+        <a href="#bewertungen">Bewertungen</a>
+        <a href="#ueber-uns">Über Zepa</a>
         <a href="#leistungen">Leistungen</a>
         <a href="#ergebnisse">Vorher / Nachher</a>
         <a href="#kontakt">Kontakt</a>
@@ -1014,21 +1069,21 @@
 
       <div class="container">
         <div class="hero-content">
-          <div class="hero-pill">ZEPA · Entrümpelung &amp; Räumung aus einer Hand</div>
+          <div class="hero-pill">Zepa · Entrümpelung · Abbruch · Entkernung</div>
           <h1>
             ZEPA –
             <span>Zupackend. Sauber. Besenrein.</span>
           </h1>
           <p class="hero-subtitle">
-            Ihr erfahrener Partner für Haushaltsauflösungen, Keller- und Wohnungsräumungen sowie besenreine Übergaben – schnell, diskret und zum klaren Festpreis.
+            Ihr erfahrener Partner für Haus- und Wohnungsauflösungen, Entrümpelungen sowie Abbruch- und Entkernungsarbeiten – schnell, zuverlässig und zum klaren Festpreis.
           </p>
           <div class="hero-cta-group">
             <a href="tel:+491700000000" class="btn btn-gold">Jetzt Anrufen</a>
             <a href="#kontakt" class="btn btn-outline">Jetzt Anfrage senden</a>
           </div>
           <div class="hero-trust-row">
-            <div><span style="color:var(--gold)">★</span> <strong>Kostenlose Besichtigung</strong> vor Ort</div>
-            <div><span style="color:var(--gold)">★</span> <strong>Verbindlicher Festpreis</strong></div>
+            <div><span style="color:var(--gold)">★</span> <strong>4,9 / 5,0</strong> Google-Bewertung</div>
+            <div><span style="color:var(--gold)">★</span> <strong>Kostenlose Besichtigung</strong></div>
             <div><span style="color:var(--gold)">★</span> <strong>Besenreine Übergabe</strong></div>
           </div>
         </div>
@@ -1040,17 +1095,17 @@
       </label>
     </section>
 
-    <!-- Bewertungen Karussell -->
+    <!-- Echte Google-Rezensionen Karussell -->
     <section class="section reveal" id="bewertungen">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">Kundenstimmen</span>
-          <h2>Menschen vertrauen ZEPA – weil wir Wort halten</h2>
-          <p>Echte Erfahrungen von Privatkunden, Angehörigen und Vermietern.</p>
+          <span class="kicker">Google-Rezensionen im Überblick</span>
+          <h2>Zepa Entrümpelung · Abbruch · Entkernung</h2>
+          <p>Echte Rückmeldungen unserer Kundinnen und Kunden auf Google.</p>
           <div class="rating-summary">
-            <span>5,0</span>
+            <span>4,9</span>
             <span class="stars">★★★★★</span>
-            <span style="color:var(--text-muted); font-weight:500;">Verifizierte Bewertungen</span>
+            <span style="color:var(--text-muted); font-weight:500;">(32 Google-Rezensionen)</span>
           </div>
         </div>
 
@@ -1062,56 +1117,164 @@
         <div class="reviews-track" id="reviewsTrack">
           <article class="review-card">
             <div>
-              <div class="stars">★★★★★</div>
-              <p class="review-text">„Vom ersten Anruf bis zur besenreinen Übergabe lief alles reibungslos. Das Team von ZEPA hat die komplette Wohnung inklusive Keller schnell geräumt und sauber hinterlassen.“</p>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+                <span class="review-tag">Neu</span>
+              </div>
+              <p class="review-text">„Also sehr ein gutes Team ehrlich – die Entrümpelung 10/10, die Entkernung genauso 10/10! Sehr empfehlenswert!!!!“</p>
             </div>
             <div class="reviewer">
-              <div class="avatar">MK</div>
+              <div class="avatar">BK</div>
               <div>
-                <strong>Markus K.</strong>
-                <small>Haushaltsauflösung · vor 1 Woche</small>
+                <strong>Bajram Kajtazi</strong>
+                <small>Google · vor 1 Woche</small>
               </div>
             </div>
           </article>
 
           <article class="review-card">
             <div>
-              <div class="stars">★★★★★</div>
-              <p class="review-text">„Sehr zuverlässige, zupackende Truppe! Keine versteckten Kosten, pünktlich und ordentlich gearbeitet. Der Vermieter hat die Wohnung ohne Beanstandung abgenommen.“</p>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+                <span class="review-tag">Neu</span>
+              </div>
+              <p class="review-text">„Hervorragender Preis. Super zufrieden – pünktlich und preiswert. Kann ich nur weiterempfehlen.“</p>
             </div>
             <div class="reviewer">
-              <div class="avatar">SL</div>
+              <div class="avatar">RH</div>
               <div>
-                <strong>Sabine L.</strong>
-                <small>Wohnungsräumung · vor 3 Wochen</small>
+                <strong>Robert Hajrizi</strong>
+                <small>Google · vor 1 Woche</small>
               </div>
             </div>
           </article>
 
           <article class="review-card">
             <div>
-              <div class="stars">★★★★★</div>
-              <p class="review-text">„Wir mussten kurzfristig ein komplettes Haus mit Dachboden und Garage entrümpeln lassen. ZEPA hat sofort einen Besichtigungstermin möglich gemacht und alles aus einer Hand erledigt.“</p>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+              </div>
+              <p class="review-text">„Wir haben mit Firma Zepa ein Einfamilienhaus entkernt. Vom ersten Gespräch über die Ausführung bis zum Abschluss alles einwandfrei. Freundlich, schnell und sauber! Auf die Jungs ist Verlass!“</p>
             </div>
             <div class="reviewer">
-              <div class="avatar">TH</div>
+              <div class="avatar">MX</div>
               <div>
-                <strong>Thomas H.</strong>
-                <small>Hausräumung · vor 1 Monat</small>
+                <strong>Max</strong>
+                <small>Google · vor 10 Monaten</small>
               </div>
             </div>
           </article>
 
           <article class="review-card">
             <div>
-              <div class="stars">★★★★★</div>
-              <p class="review-text">„Diskret, freundlich und fleißig. Selbst sperrige Einbauschränke und alte Bodenbeläge wurden sauber demontiert und abtransportiert. Klare Weiterempfehlung!“</p>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+                <span class="review-tag">Neu</span>
+              </div>
+              <p class="review-text">„Ich habe mit diesem Unternehmen die besten Erfahrungen gemacht, absolut erstklassig.“</p>
             </div>
             <div class="reviewer">
-              <div class="avatar">AR</div>
+              <div class="avatar">RH</div>
               <div>
-                <strong>Andreas R.</strong>
-                <small>Gewerbe &amp; Keller · vor 2 Monaten</small>
+                <strong>RAC HID</strong>
+                <small>Google · vor 1 Woche</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+              </div>
+              <p class="review-text">„Super Leistung und ein tolles Team. Alles lief stressfrei, kann ich nur weiterempfehlen! 👍🏽👍🏽“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">NJ</div>
+              <div>
+                <strong>Nicola Jhz</strong>
+                <small>Google · vor 5 Monaten</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+              </div>
+              <p class="review-text">„Ausgezeichneter Service, unschlagbares Preis-Leistungs-Verhältnis und sehr sorgfältige Arbeit. Nur zu empfehlen!“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">YA</div>
+              <div>
+                <strong>Yusuf Akay</strong>
+                <small>Google · vor 2 Jahren</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+              </div>
+              <p class="review-text">„Super Service! Schnell, zuverlässig und gründlich gearbeitet. Das Team war freundlich und hinterließ alles sauber. Sehr empfehlenswert!“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">SB</div>
+              <div>
+                <strong>Salih Borucki</strong>
+                <small>Google · vor 2 Jahren</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+                <span class="review-tag">Neu</span>
+              </div>
+              <p class="review-text">„Top Service! Absolut empfehlenswert.“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">FC</div>
+              <div>
+                <strong>Fatih Cakmak</strong>
+                <small>Google · vor 1 Woche</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+              </div>
+              <p class="review-text">„Tolle Arbeit, tolle Jungs, sehr zuverlässig und sauber – würde immer wieder die Firma beauftragen. Top 👍“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">VU</div>
+              <div>
+                <strong>Vallmire Ukaj</strong>
+                <small>Google · vor 1 Jahr</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-top">
+                <div class="stars">★★★★★</div>
+              </div>
+              <p class="review-text">„Tolle + schnelle Arbeit, würde ich jedes Mal gerne drauf zurückgreifen und somit auch weiterempfehlen.“</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">SK</div>
+              <div>
+                <strong>Salih Kansu</strong>
+                <small>Google · vor 1 Jahr</small>
               </div>
             </div>
           </article>
@@ -1123,21 +1286,21 @@
     <section class="section section-alt reveal" id="ueber-uns">
       <div class="container split-grid">
         <label class="photo-card" id="teamPhotoSlot">
-          <input type="file" accept="image/*" aria-label="Teamfoto oder ZEPA-Transporter hochladen">
+          <input type="file" accept="image/*" aria-label="Teamfoto oder Zepa-Transporter hochladen">
           <div class="placeholder-ui">
             <div class="placeholder-badge">+</div>
             <strong style="display:block; margin-bottom:6px;">Team- / Transporter-Foto einfügen</strong>
-            <span style="color:var(--text-muted); font-size:0.86rem;">Klicken, um euer Einsatzfoto oder euer ZEPA-Logo zu zeigen</span>
+            <span style="color:var(--text-muted); font-size:0.86rem;">Klicken, um euer Einsatzfoto oder euer Zepa-Logo zu zeigen</span>
           </div>
         </label>
 
         <div>
-          <span class="kicker">Das ist ZEPA</span>
+          <span class="kicker">Das ist Zepa</span>
           <h2 style="font-size: clamp(1.9rem, 3.5vw, 2.7rem); margin: 0 0 18px;">
             Wir packen an – sauber &amp; verlässlich
           </h2>
           <p style="color:var(--text-muted);">
-            Eine anstehende Entrümpelung oder Haushaltsauflösung kostet oft viel Zeit und Kraft. Wir nehmen Ihnen die komplette Arbeit ab – mit klaren Absprachen, eigenem Fuhrpark und echter Handschlagqualität.
+            Eine anstehende Entrümpelung, Haushaltsauflösung oder Entkernung kostet oft viel Zeit und Kraft. Wir nehmen Ihnen die komplette Arbeit ab – mit klaren Absprachen, eigenem Fuhrpark und echter Handschlagqualität.
           </p>
           <p style="color:var(--text-muted);">
             Als erfahrener Profi für saubere Lösungen sorgen wir dafür, dass jeder Raum nach unserem Einsatz wieder frei und besenrein übergeben werden kann.
@@ -1155,45 +1318,92 @@
         <div class="section-header">
           <span class="kicker">Unsere Leistungen</span>
           <h2>Alles aus einer Hand</h2>
-          <p>Von der einzelnen Kellerparzelle bis zur kompletten Immobilie inklusive Rückbau und Endreinigung.</p>
+          <p>Saubere Lösungen für private und gewerbliche Objekte – termingerecht und besenrein.</p>
         </div>
 
         <div class="services-grid">
           <article class="service-card">
-            <div class="service-icon">01</div>
-            <h3>Haushalts- &amp; Wohnungsauflösung</h3>
-            <p>Komplette Räumung von Wohnungen und Häusern vom Dachboden bis in den Keller – termingerecht und besenrein.</p>
+            <div class="hex-badge">
+              <svg class="hex-frame" viewBox="0 0 60 60" fill="none">
+                <polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>
+              </svg>
+            </div>
+            <h3>Haus- und Wohnungsauflösung mit Wertanrechnung</h3>
+            <p>Komplette Auflösung von Häusern und Wohnungen inklusive fairer Anrechnung verwertbarer Möbel und Gegenstände.</p>
           </article>
 
           <article class="service-card">
-            <div class="service-icon">02</div>
-            <h3>Keller-, Dachboden- &amp; Garagenräumung</h3>
-            <p>Schnelles Freiräumen vollgestellter Abstellflächen, Schuppen und Garagen inklusive Abtransport von Sperrmüll.</p>
+            <div class="hex-badge">
+              <svg class="hex-frame" viewBox="0 0 60 60" fill="none">
+                <polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 11h20v6H2z"/><path d="M5 17v3"/><path d="M19 17v3"/>
+              </svg>
+            </div>
+            <h3>Resträumung</h3>
+            <p>Übrig gebliebene Möbel, Einzelstücke und Hausrat räumen wir schnell, unkompliziert und besenrein für Sie aus.</p>
           </article>
 
           <article class="service-card">
-            <div class="service-icon">03</div>
-            <h3>Besenreine Übergabe &amp; Grundreinigung</h3>
-            <p>Wir hinterlassen alle Räume sauber gefegt und übergabefertig für Vermieter, Hausverwaltung oder Verkauf.</p>
+            <div class="hex-badge">
+              <svg class="hex-frame" viewBox="0 0 60 60" fill="none">
+                <polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+              </svg>
+            </div>
+            <h3>Entrümpelung</h3>
+            <p>Zupackende Entrümpelung einzelner Räume oder ganzer Objekte – inklusive Sortierung und fachgerechter Entsorgung.</p>
           </article>
 
           <article class="service-card">
-            <div class="service-icon">04</div>
-            <h3>Demontage &amp; Rückbauarbeiten</h3>
-            <p>Fachgerechter Abbau von Einbauküchen, Schränken, Lampen sowie Entfernung alter Teppiche, Tapeten und Laminat.</p>
+            <div class="hex-badge">
+              <svg class="hex-frame" viewBox="0 0 60 60" fill="none">
+                <polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9.5 12 4l9 5.5V20H3V9.5Z"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/>
+              </svg>
+            </div>
+            <h3>Keller / Garagen und Dachbodenräumungen</h3>
+            <p>Wir schaffen wieder freien Platz in vollgestellten Kellern, Garagen, Schuppen und schwer zugänglichen Dachböden.</p>
           </article>
 
           <article class="service-card">
-            <div class="service-icon">05</div>
-            <h3>Gewerbe-, Büro- &amp; Lagerräumung</h3>
-            <p>Effiziente Räumung von Büros, Ladenlokalen, Praxen und Lagerhallen – flexibel planbar ohne Betriebsstörung.</p>
+            <div class="hex-badge">
+              <svg class="hex-frame" viewBox="0 0 60 60" fill="none">
+                <polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>
+              </svg>
+            </div>
+            <h3>Praxen- und Geschäftsauflösungen</h3>
+            <p>Termingerechte Räumung von Praxen, Büros und Ladenlokalen – diskret und flexibel nach Ihrem Zeitplan.</p>
           </article>
 
           <article class="service-card">
-            <div class="service-icon">06</div>
-            <h3>Diskrete Räumung &amp; Wertanrechnung</h3>
-            <p>Respektvoller Umgang mit Erinnerungsstücken sowie faire Anrechnung verwertbarer Möbel und Gegenstände.</p>
+            <div class="hex-badge">
+              <svg class="hex-frame" viewBox="0 0 60 60" fill="none">
+                <polygon points="30,3 54,16.5 54,43.5 30,57 6,43.5 6,16.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 20h20"/><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>
+              </svg>
+            </div>
+            <h3>Räumung von Lagerhallen / Campingplätzen und Kleingärten</h3>
+            <p>Zuverlässige Beräumung von großen Lagerflächen, Parzellen, Lauben und Stellplätzen inklusive Abtransport.</p>
           </article>
+        </div>
+
+        <div class="services-more-note">
+          <strong>Auf Anfrage noch mehr:</strong> Sie benötigen Abbruch-, Entkernungsarbeiten oder eine individuelle Räumung?
+          <a href="#kontakt">Jetzt unverbindlich anfragen ↗</a>
         </div>
       </div>
     </section>
@@ -1208,7 +1418,6 @@
         </div>
 
         <div class="ba-grid">
-          <!-- Vergleich 1 -->
           <article class="ba-card">
             <div class="ba-viewport">
               <span class="ba-tag before">Vorher</span>
@@ -1232,7 +1441,6 @@
             </div>
           </article>
 
-          <!-- Vergleich 2 -->
           <article class="ba-card">
             <div class="ba-viewport">
               <span class="ba-tag before">Vorher</span>
@@ -1256,7 +1464,6 @@
             </div>
           </article>
 
-          <!-- Vergleich 3 -->
           <article class="ba-card">
             <div class="ba-viewport">
               <span class="ba-tag before">Vorher</span>
@@ -1316,7 +1523,7 @@
             </div>
             <div class="form-group full">
               <label for="fNachricht">Nachricht (Was soll geräumt werden?)</label>
-              <textarea id="fNachricht" name="nachricht" placeholder="Wohnung, Haus, Keller, Etage oder Wunschtermin …"></textarea>
+              <textarea id="fNachricht" name="nachricht" placeholder="Wohnung, Haus, Keller, Entkernung oder Wunschtermin …"></textarea>
             </div>
 
             <div class="hp-field" aria-hidden="true">
@@ -1345,10 +1552,10 @@
   <footer>
     <div class="container footer-inner">
       <div class="logo-wrap">
-        <img src="zepa-logo.png" alt="ZEPA Logo" style="height:36px;" onerror="this.style.display='none';">
-        <strong style="color:var(--white)">ZEPA Entrümpelung</strong>
+        <img src="zepa-logo.png" alt="Zepa Logo" style="height:36px;" onerror="this.style.display='none';">
+        <strong style="color:var(--white)">Zepa Entrümpelung · Abbruch · Entkernung</strong>
       </div>
-      <div>© <span id="year"></span> ZEPA – Alle Rechte vorbehalten</div>
+      <div>© <span id="year"></span> Zepa – Alle Rechte vorbehalten</div>
       <div class="footer-links">
         <a href="#kontakt">Impressum</a>
         <a href="#kontakt">Datenschutz</a>
